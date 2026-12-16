@@ -143,7 +143,7 @@ function renderHomepageLayout(data){
 /* Reveal a visual copy while the original text reserves its complete layout
    and remains available to assistive technology. No per-letter DOM nodes. */
 function heroWritingPlan(values){
-  const speeds=[55,30,12], gap=180;
+  const speeds=[45,24,9], gap=140;
   let offset=0;
   const rows=values.map((value,i)=>{
     const chars=Array.from(String(value||''));
@@ -153,7 +153,7 @@ function heroWritingPlan(values){
     return row;
   });
   const words=values.join(' ').trim().split(/\s+/).filter(Boolean).length;
-  return {rows,duration:Math.max(0,offset-gap),reading:Math.max(6000,Math.min(14000,Math.ceil(words/4)*1000))};
+  return {rows,duration:Math.max(0,offset-gap),reading:Math.max(5000,Math.min(9000,Math.ceil(words/5)*1000))};
 }
 function prepareHeroWriting(el,value){
   const reserve=document.createElement('span');
@@ -211,7 +211,7 @@ function renderHeroCarousel(data){
   root._heroTimer=null;
   root._heroIndex=0;
   root._heroPaused=false;
-  let manuallyPaused=false, inView=true, pointerInside=false;
+  let manuallyPaused=false, inView=true;
   const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
   const writingPlans=slides.map(slide=>heroWritingPlan([slide.title||'',slide.subtitle||'',slide.description||'']));
 
@@ -271,10 +271,11 @@ function renderHeroCarousel(data){
   };
 
   const startAuto=()=>{
-    if(slides.length<2||manuallyPaused||motionPreference.matches||!inView||pointerInside||root.contains(document.activeElement)||document.hidden)return;
+    if(slides.length<2||manuallyPaused||motionPreference.matches||!inView||root.contains(document.activeElement)&&document.activeElement!==root||document.hidden)return;
+    if(root._heroTimer!==null)return;
     clearTimeout(root._heroTimer);
     const delay=(root._gmaxWriting?.remaining()||0)+writingPlans[root._heroIndex].reading;
-    root._heroTimer=setTimeout(()=>{setSlide(root._heroIndex+1);startAuto()},delay);
+    root._heroTimer=setTimeout(()=>{root._heroTimer=null;setSlide(root._heroIndex+1);startAuto()},delay);
   };
   const stopAuto=()=>{
     clearTimeout(root._heroTimer);
@@ -289,9 +290,10 @@ function renderHeroCarousel(data){
     dot.onclick=()=>{setSlide(Number(dot.dataset.index));stopAuto();startAuto()};
   });
 
-  root.onmouseenter=()=>{pointerInside=true;stopAuto()};
-  root.onmouseleave=()=>{pointerInside=false;startAuto()};
-  root.onfocusin=stopAuto;
+  // Hover must not stop an automatic-only slideshow. Preserve keyboard link focus.
+  root.onmouseenter=null;
+  root.onmouseleave=null;
+  root.onfocusin=event=>{if(event.target!==root)stopAuto()};
   root.onfocusout=event=>{if(!root.contains(event.relatedTarget))queueMicrotask(startAuto)};
   if(slides.length>1){
     const toggle=document.createElement('button');toggle.type='button';toggle.className='gmax-motion-toggle';
@@ -310,7 +312,7 @@ function renderHeroCarousel(data){
     if(event.key==='ArrowLeft'){event.preventDefault();setSlide(root._heroIndex-1);stopAuto();startAuto()}
     if(event.key==='ArrowRight'){event.preventDefault();setSlide(root._heroIndex+1);stopAuto();startAuto()}
   };
-  root.tabIndex=0;
+  root.removeAttribute('tabindex');
 
   let touchStartX=0,touchStartY=0;
   root.ontouchstart=(event)=>{touchStartX=event.changedTouches[0]?.clientX||0;touchStartY=event.changedTouches[0]?.clientY||0};
