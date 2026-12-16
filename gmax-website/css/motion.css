@@ -46,3 +46,34 @@
 
 /* Keep automatic slides free of visible manual navigation. */
 .hero-carousel-arrow{display:none!important}
+
+/* Typewriter: full text reserves its height; the visual copy writes in place. */
+.hero-slide.is-active .hero-content > .gmax-writing-line {
+  position: relative;
+  animation: none;
+}
+.gmax-writing-visual { display: none; }
+.gmax-writing-active .gmax-writing-reserve { color: transparent !important; }
+.gmax-writing-active .gmax-writing-visual {
+  display: block;
+  position: absolute;
+  inset: 0;
+  white-space: pre-wrap;
+  pointer-events: none;
+  overflow-wrap: inherit;
+}
+.gmax-writing-cursor::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: .95em;
+  margin-inline-start: 2px;
+  vertical-align: -.1em;
+  background: var(--orange,#f58220);
+  animation: gmax-writing-blink .8s step-end infinite;
+}
+@keyframes gmax-writing-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gmax-writing-active .gmax-writing-reserve { color: inherit !important; }
+  .gmax-writing-active .gmax-writing-visual { display: none; }
+}
