@@ -506,3 +506,58 @@
   #contact .contact-form-wrap { padding: 14px; }
   #contact .contact-field textarea { height: 100px; min-height: 100px; }
 }
+
+/* Compact FAQ: keep all questions, native disclosure controls and readable answers. */
+#homepage-builder #faq > .page-hero {
+  height: auto;
+  min-height: 84px;
+  padding: 14px 16px;
+}
+#homepage-builder #faq > .page-hero h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0;
+}
+#homepage-builder #faq > .content-page { padding-block: 24px; }
+#homepage-builder #faq .faq-page {
+  width: min(720px, calc(100% - 48px));
+  max-width: 720px;
+  margin-inline: auto;
+}
+#homepage-builder #faq .faq-page details {
+  padding: 0 14px;
+  margin: 0 0 6px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+#homepage-builder #faq .faq-page details:last-child { margin-bottom: 0; }
+#homepage-builder #faq .faq-page summary {
+  min-height: 44px;
+  padding: 9px 0;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#homepage-builder #faq .faq-page summary span {
+  flex: 0 0 auto;
+  font-size: 20px;
+}
+#homepage-builder #faq .faq-page details p,
+#homepage-builder #faq .faq-page details ul {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+  padding-bottom: 12px;
+}
+#homepage-builder #faq .faq-page summary:focus-visible {
+  outline: 2px solid var(--orange,#f58220);
+  outline-offset: 2px;
+}
+@media (max-width:560px) {
+  #homepage-builder #faq > .page-hero { min-height: 72px; padding: 12px; }
+  #homepage-builder #faq > .page-hero h1 { font-size: 22px; padding: 0; }
+  #homepage-builder #faq > .content-page { padding-block: 18px; }
+  #homepage-builder #faq .faq-page { width: calc(100% - 32px); }
+  #homepage-builder #faq .faq-page details { padding-inline: 12px; }
+  #homepage-builder #faq .faq-page summary { min-height: 44px; font-size: 14px; }
+}
