@@ -441,3 +441,68 @@
   .site-footer .footer-social span { width: 40px; height: 40px; }
   .site-footer .copyright { margin-top: 14px; padding: 10px 0 12px; }
 }
+
+/* Recognizable social brand colors; retain the configured icons and links. */
+.site-footer .footer-social span:has(> .fa-facebook-f),
+.site-footer .footer-social span:has(> .fa-facebook),
+.site-footer .footer-social span:has(> .fa-facebook-square),
+.site-footer .footer-social span:has(> .fa-square-facebook) {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #fff;
+}
+.site-footer .footer-social span:has(> .fa-x-twitter),
+.site-footer .footer-social span:has(> .fa-square-x-twitter) {
+  background: #000;
+  border-color: #777;
+  color: #fff;
+}
+.site-footer .footer-social span:has(> .fa-instagram),
+.site-footer .footer-social span:has(> .fa-square-instagram),
+.site-footer .footer-social span:has(> .fa-instagram-square) {
+  background: radial-gradient(circle at 30% 105%,#fdf497 0%,#fd5949 35%,#d6249f 60%,#285aeb 100%);
+  border-color: transparent;
+  color: #fff;
+}
+.site-footer .footer-social span[role="link"]:hover { filter: brightness(1.12); }
+.site-footer .footer-social span[role="link"]:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Compact contact form: reduce dimensions, not functionality or legibility. */
+#homepage-builder #contact > .page-hero { min-height: 96px; padding: 14px 16px; }
+#homepage-builder #contact > .page-hero h1 { font-size: 30px; }
+#homepage-builder #contact > .content-page { padding-block: 26px; }
+#homepage-builder #contact .contact-grid {
+  max-width: 900px;
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  gap: 28px;
+}
+#homepage-builder #contact .contact-details h2 { font-size: 26px; margin-bottom: 12px; }
+#contact .contact-details { padding-top: 4px; }
+#contact .contact-intro { font-size: 15px; line-height: 1.6; margin-bottom: 16px; }
+#contact .gmax-contact-list { gap: 10px; }
+#contact .gmax-contact-item { gap: 10px; }
+#contact .gmax-contact-item > i { width: 32px; height: 32px; flex-basis: 32px; font-size: 14px; }
+#contact .contact-form-wrap { padding: 16px; border-radius: 10px; }
+#contact .contact-form-title { font-size: 20px; margin-bottom: 12px; }
+#contact .contact-form { gap: 10px; }
+#contact .contact-field { gap: 4px; min-width: 0; }
+#contact .contact-field input { height: 38px; padding: 7px 10px; }
+#contact .contact-field textarea { height: 84px; min-height: 84px; max-height: none; padding: 8px 10px; resize: vertical; }
+#contact .contact-submit { gap: 8px; }
+#contact .contact-submit .btn { min-height: 40px; min-width: 0; padding: 8px 16px; font-size: 14px; }
+#contact .contact-email-note { font-size: 12px; }
+@media(max-width:800px) {
+  #homepage-builder #contact .contact-grid { grid-template-columns: minmax(0,1fr); max-width: 560px; gap: 20px; }
+  #contact .contact-form { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #contact .contact-field-full,#contact .contact-submit { grid-column: 1/-1; }
+  #contact .contact-field input { height: 44px; }
+  #contact .contact-submit .btn { min-height: 44px; }
+}
+@media(max-width:560px) {
+  #homepage-builder #contact > .page-hero { min-height: 88px; }
+  #homepage-builder #contact > .page-hero h1 { font-size: 26px; }
+  #homepage-builder #contact > .content-page { padding-block: 20px; }
+  #contact .contact-form { grid-template-columns: minmax(0,1fr); }
+  #contact .contact-form-wrap { padding: 14px; }
+  #contact .contact-field textarea { height: 100px; min-height: 100px; }
+}
