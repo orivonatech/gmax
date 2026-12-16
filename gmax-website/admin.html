@@ -505,8 +505,8 @@ html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
 </style>
 <link rel="stylesheet" href="css/admin-motion.css?v=1">
 </head>
-<body><div id="loginGate" class="login-gate"><form id="loginGateForm" class="login-card-g"><h1>G-MAX</h1><p>Secure website administration</p><label>Username</label><input id="adminUser" autocomplete="username" required><label>Password</label><input id="adminPass" type="password" autocomplete="current-password" required><button type="submit">Sign in</button><div id="loginErr" class="login-error-g"></div></form></div>
-<div class="admin admin-gated"><div class="mobile-admin-bar"><button type="button" class="mobile-admin-toggle" id="mobileAdminToggle" aria-expanded="false"><i class="fa-solid fa-bars"></i> Menu</button><span class="mobile-admin-title">G-MAX ADMIN</span></div>
+<body><div id="loginGate" class="login-gate"><form id="loginGateForm" class="login-card-g"><h1>G-MAX</h1><p>Secure website administration</p><label>Username</label><input id="adminUser" autocomplete="username" required><label>Password</label><input id="adminPass" type="password" autocomplete="current-password" required><button type="submit">Sign in</button><div id="loginErr" class="login-error-g" role="alert"></div></form></div>
+<div class="admin admin-gated" inert><div class="mobile-admin-bar"><button type="button" class="mobile-admin-toggle" id="mobileAdminToggle" aria-expanded="false"><i class="fa-solid fa-bars"></i> Menu</button><span class="mobile-admin-title">G-MAX ADMIN</span></div>
 <aside class="sidebar">
 <div class="brand"><div class="brand-mark"><span>G-MAX</span></div><small>ADMIN DASHBOARD</small></div>
 <nav class="nav">
@@ -1012,17 +1012,55 @@ document.getElementById('refreshHistory')?.addEventListener('click',loadHistory)
 <script>
 (function(){
 const API='/api',draftKey='gmax-admin-draft-v1';
-function gate(on){document.getElementById('loginGate').style.display=on?'flex':'none';document.querySelector('.admin').classList.toggle('admin-gated',on)}
+function gate(on){
+  document.getElementById('loginGate').style.display=on?'flex':'none';
+  const admin=document.querySelector('.admin');admin.classList.toggle('admin-gated',on);admin.inert=on;
+}
 function state(){document.getElementById('draftState').textContent=localStorage.getItem(draftKey)?'Draft changes waiting to be published':'No local draft'}
 function toast2(m){showStatus(m)}
-async function check(){const r=await fetch(API+'/status',{credentials:'include',cache:'no-store'});if(!r.ok){gate(true);return false}const d=await r.json();gate(false);document.getElementById('publishedState').textContent=d.updatedAt?'Last published: '+new Date(d.updatedAt).toLocaleString():'Published version available';state();return true}
-document.getElementById('loginGateForm').addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('loginErr');err.style.display='none';const r=await fetch(API+'/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({username:document.getElementById('adminUser').value,password:document.getElementById('adminPass').value})});const d=await r.json().catch(()=>({}));if(!r.ok){err.textContent=d.error||'Sign in failed';err.style.display='block';return}gate(false);location.reload()});
+const loginForm=document.getElementById('loginGateForm'),loginButton=loginForm.querySelector('button[type="submit"]');
+function loginError(message){
+  const err=document.getElementById('loginErr');err.textContent=message;err.style.display=message?'block':'none';
+}
+function loginBusy(busy,label='Sign in'){loginButton.disabled=busy;loginButton.textContent=label}
+async function refreshPublishedStatus(){
+  const status=document.getElementById('publishedState');
+  try{
+    const r=await fetch(API+'/status',{credentials:'include',cache:'no-store'});
+    const d=await r.json().catch(()=>({}));
+    if(r.status===401){gate(true);loginError('Your session has expired. Please sign in again.');return}
+    if(!r.ok||d.ok!==true){status.textContent='Publishing service temporarily unavailable. Your draft is safe in this browser.';return}
+    status.textContent=d.updatedAt?'Last published: '+new Date(d.updatedAt).toLocaleString():'Published version available';
+  }catch(e){status.textContent='Unable to check publishing status. You can continue editing your draft.'}
+}
+async function check(afterLogin=false){
+  try{
+    const r=await fetch(API+'/status?session=1',{credentials:'include',cache:'no-store'});
+    const d=await r.json().catch(()=>({}));
+    if(r.status===401){gate(true);loginError(afterLogin?'Sign-in succeeded, but your session could not be saved. Check browser cookies and try again.':'');return false}
+    if(!r.ok||d.ok!==true||d.role!=='Admin'){gate(true);loginError('Unable to verify your session. Please try again.');return false}
+    gate(false);loginError('');state();void refreshPublishedStatus();return true;
+  }catch(e){gate(true);loginError('Unable to connect. Please try again.');return false}
+}
+loginForm.addEventListener('submit',async e=>{
+  e.preventDefault();if(loginButton.disabled)return;
+  loginError('');loginBusy(true,'Signing in…');
+  try{
+    const r=await fetch(API+'/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({username:document.getElementById('adminUser').value,password:document.getElementById('adminPass').value})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||d.ok!==true){loginError(r.status===401?'Invalid username or password.':'Sign-in is temporarily unavailable. Please try again.');return}
+    document.getElementById('adminPass').value='';
+    await check(true);
+  }catch(e){loginError('Unable to connect. Please try again.')}
+  finally{loginBusy(false)}
+});
 document.getElementById('publishChanges').onclick=async()=>{try{if(typeof saveDraft==='function')saveDraft(false);else{const data=collectData();localStorage.setItem(draftKey,JSON.stringify(data))}}catch(e){toast2('Could not save the current changes: '+e.message);return}if(!localStorage.getItem(draftKey)){toast2('There are no changes ready to publish.');return}if(!confirm('Publish these changes to the live website?'))return;try{const data=collectData();const r=await fetch(API+'/publish',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify(data)});const d=await r.json();if(!r.ok)throw Error(d.error||'Publish failed');localStorage.removeItem(draftKey);toast2('Published successfully.');setTimeout(()=>location.reload(),900)}catch(e){toast2(e.message)}};
 document.getElementById('previewChanges').onclick=()=>{if(typeof saveDraft==='function')saveDraft();window.open('index.html?preview=1','_blank','noopener')};
 document.getElementById('discardChanges').onclick=()=>{if(confirm('Discard all unpublished changes on this browser?')){localStorage.removeItem(draftKey);location.reload()}};
 document.getElementById('revertChanges').onclick=async()=>{if(!confirm('Restore the previous published website version?'))return;const r=await fetch(API+'/revert',{method:'POST',credentials:'include'});const d=await r.json();if(!r.ok){toast2(d.error||'Revert failed');return}localStorage.removeItem(draftKey);toast2('Published version restored.');setTimeout(()=>location.reload(),900)};
 document.getElementById('logoutAdmin').onclick=async()=>{await fetch(API+'/logout',{method:'POST',credentials:'include'});location.reload()};
-check().catch(()=>gate(true));
+loginBusy(true,'Checking session…');
+check().finally(()=>loginBusy(false));
 state();
 })();
 </script></body>
