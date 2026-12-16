@@ -153,3 +153,68 @@
   .whatsapp-widget { right: 12px; bottom: 72px; }
   .scroll-down-widget { right: 14px; bottom: 16px; }
 }
+
+/* Right-to-left contact ticker. Equal-width groups keep the loop seamless.
+   The existing header height, brand colors and social links stay unchanged. */
+.topbar .gmax-ticker-window {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.topbar .gmax-ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+.topbar .topbar-contact.gmax-ticker-group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-around;
+  width: max-content;
+  min-width: 100cqw;
+  gap: 30px;
+  padding-inline-end: 40px;
+  white-space: nowrap;
+  overflow: visible;
+}
+.topbar .topbar-contact.gmax-ticker-group > span:nth-child(n) {
+  display: inline-flex;
+  flex: 0 0 auto;
+  max-width: none;
+  overflow: visible;
+  white-space: nowrap;
+  text-overflow: clip;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.topbar .topbar-social { flex: 0 0 auto; }
+@keyframes gmax-topbar-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@supports (width: 1cqw) {
+  .topbar .gmax-ticker-track { animation: gmax-topbar-marquee 24s linear infinite; }
+}
+.topbar .gmax-ticker-window:hover .gmax-ticker-track,
+.topbar .gmax-ticker-window:focus-within .gmax-ticker-track {
+  animation-play-state: paused;
+}
+.topbar .gmax-ticker-window:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: -1px;
+}
+@media (max-width: 800px) {
+  .topbar .topbar-contact.gmax-ticker-group { gap: 22px; padding-inline-end: 28px; }
+}
+@supports not (width: 1cqw) {
+  .topbar .gmax-ticker-window { overflow-x: auto; }
+  .topbar .gmax-ticker-group[aria-hidden="true"] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar .gmax-ticker-track { animation: none !important; transform: none; }
+  .topbar .gmax-ticker-window { overflow-x: auto; scrollbar-width: none; }
+  .topbar .topbar-contact.gmax-ticker-group[aria-hidden="true"] { display: none; }
+}

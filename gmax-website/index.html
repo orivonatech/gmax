@@ -20,16 +20,25 @@
 <style>#home{min-height:100vh;min-height:100svh}.hero-carousel-arrow,.hero-carousel-dots,.gmax-motion-toggle{display:none!important}</style>
 <link rel="stylesheet" href="css/style.css?v=20261216-hero-clean-1">
 <link rel="stylesheet" href="css/motion.css?v=20261216-perf-2">
-<link rel="stylesheet" href="css/layout.css?v=20261216-2">
+<link rel="stylesheet" href="css/layout.css?v=20261216-ticker-1">
 <!-- gmax-motion-v1 -->
 </head>
 <body>
 <div class="topbar">
   <div class="container topbar-inner">
-    <div class="topbar-contact">
+    <div class="gmax-ticker-window" tabindex="0" role="group" aria-label="Contact details. Focus to pause scrolling.">
+      <div class="gmax-ticker-track">
+    <div class="topbar-contact gmax-ticker-group">
       <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Ubumwe House, KG 5 Ave, 2nd Floor, Kigali</span>
       <span><i class="fa-regular fa-envelope" aria-hidden="true"></i> sales@gmax.co.rw</span>
       <span><i class="fa-solid fa-phone" aria-hidden="true"></i> +250 788304259</span>
+    </div>
+    <div class="topbar-contact gmax-ticker-group" aria-hidden="true">
+      <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Ubumwe House, KG 5 Ave, 2nd Floor, Kigali</span>
+      <span><i class="fa-regular fa-envelope" aria-hidden="true"></i> sales@gmax.co.rw</span>
+      <span><i class="fa-solid fa-phone" aria-hidden="true"></i> +250 788304259</span>
+    </div>
+      </div>
     </div>
     <div class="topbar-social" aria-label="Social media">
       <span aria-hidden="true"><i class="fa-brands fa-facebook-f"></i></span>
@@ -87,7 +96,7 @@
   </div>
   <div class="container copyright">Copyright © <span id="year"></span> Gmax All rights reserved</div>
 </footer>
-<script src="js/content-loader.js?v=20261216-hero-clean-1" defer></script>
+<script src="js/content-loader.js?v=20261216-ticker-1" defer></script>
 <script src="js/main.js?v=20261216-motion-1" defer></script>
 
 </body>
