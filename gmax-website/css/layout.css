@@ -221,3 +221,40 @@
   .topbar .gmax-ticker-window { overflow-x: auto; scrollbar-width: none; }
   .topbar .topbar-contact.gmax-ticker-group[aria-hidden="true"] { display: none; }
 }
+
+/* Place every hero slide at the top center, including the typewriter text. */
+#homepage-builder .hero-slide {
+  align-items: flex-start;
+  justify-content: center;
+}
+#homepage-builder .hero-slide .hero-content {
+  width: min(960px, calc(100% - 48px));
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 48px 0 24px;
+  text-align: center;
+}
+#homepage-builder .hero-slide .hero-content > h1 {
+  margin-inline: 0;
+}
+#homepage-builder .hero-slide .hero-content > p {
+  width: 100%;
+  max-width: 820px;
+  margin-inline: auto;
+}
+#homepage-builder .hero-slide .hero-read-more {
+  width: auto;
+  max-width: 100%;
+}
+@media (max-width: 900px) {
+  #homepage-builder .hero-slide .hero-content {
+    padding-top: 36px;
+    width: calc(100% - 40px);
+  }
+}
+@media (max-width: 560px) {
+  #homepage-builder .hero-slide .hero-content {
+    padding-top: 28px;
+    width: calc(100% - 32px);
+  }
+}
