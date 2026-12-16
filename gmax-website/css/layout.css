@@ -639,7 +639,8 @@
   .gmax-principle p { grid-column: 2; font-size: 14px; }
 }
 
-/* Rounded FAQ and Contact banners, retaining their existing colors and height. */
+/* Rounded Pricing, FAQ and Contact banners, retaining their existing colors and height. */
+#homepage-builder #pricing > .page-hero,
 #homepage-builder #faq > .page-hero,
 #homepage-builder #contact > .page-hero {
   width: auto;
@@ -649,6 +650,7 @@
   overflow: hidden;
 }
 @media (max-width: 800px) {
+  #homepage-builder #pricing > .page-hero,
   #homepage-builder #faq > .page-hero,
   #homepage-builder #contact > .page-hero {
     margin-inline: 12px;
