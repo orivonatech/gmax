@@ -504,6 +504,7 @@ html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
 }
 </style>
 <link rel="stylesheet" href="css/admin-motion.css?v=1">
+<link rel="stylesheet" href="css/admin-layout.css?v=20261216-1">
 </head>
 <body><div id="loginGate" class="login-gate"><form id="loginGateForm" class="login-card-g"><h1>G-MAX</h1><p>Secure website administration</p><label>Username</label><input id="adminUser" autocomplete="username" required><label>Password</label><input id="adminPass" type="password" autocomplete="current-password" required><button type="submit">Sign in</button><div id="loginErr" class="login-error-g" role="alert"></div></form></div>
 <div class="admin admin-gated" inert><div class="mobile-admin-bar"><button type="button" class="mobile-admin-toggle" id="mobileAdminToggle" aria-expanded="false"><i class="fa-solid fa-bars"></i> Menu</button><span class="mobile-admin-title">G-MAX ADMIN</span></div>
@@ -543,7 +544,7 @@ html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
   </div>
 </header>
 
-<section id="dashboard" class="section active">
+<div class="admin-workspace" id="adminWorkspace"><section id="dashboard" class="section active">
 <div class="welcome"><h2>G-MAX Website Management</h2><p>Manage the content used by the G-MAX website from one place.</p></div>
 <div class="cards dashboard-cards">
 <div class="card"><div class="card-icon"><i class="fa-solid fa-house"></i></div><h2>Homepage</h2><p>Manage homepage content, mission, vision and commitments.</p><button class="edit" data-open="homepage">Edit</button></div>
@@ -556,22 +557,28 @@ html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
 </div>
 </section>
 
-<section id="homepage" class="section"><div class="panel"><div class="panel-head"><h2>Homepage</h2></div>
-<div class="field"><label>Hero heading</label><input value="Telecom Activities"></div>
+<section id="homepage" class="section">
+<p class="workspace-description">Manage your public website content. Save a draft before publishing.</p>
+<div class="home-tabs" role="tablist" aria-label="Homepage editors"><button type="button" role="tab" id="home-tab-slides" aria-controls="home-panel-slides" aria-selected="true" tabindex="0" data-home-tab="slides"><i class="fa-solid fa-images" aria-hidden="true"></i>Hero slides</button><button type="button" role="tab" id="home-tab-company" aria-controls="home-panel-company" aria-selected="false" tabindex="-1" data-home-tab="company"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>About & mission</button><button type="button" role="tab" id="home-tab-principles" aria-controls="home-panel-principles" aria-selected="false" tabindex="-1" data-home-tab="principles"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Principles</button><button type="button" role="tab" id="home-tab-sections" aria-controls="home-panel-sections" aria-selected="false" tabindex="-1" data-home-tab="sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Sections</button></div>
+<div id="home-panel-slides" role="tabpanel" aria-labelledby="home-tab-slides" data-home-panel="slides"><div class="panel"><div class="panel-head"><h2>Homepage Hero Slides</h2><button class="mini-btn" type="button" id="addHeroSlide">+ Add Slide</button></div><div class="note">These slides control the public homepage carousel. Edit the existing G-MAX slide content here; no code changes are needed.</div><div id="hero-slide-editor-list" class="list-editor"></div><button class="save" data-save>Save Slides</button><span class="status">Saved</span></div>
+<details class="panel fallback-editor"><summary>Fallback hero text <span>Used when no slides are configured</span></summary><div class="fallback-fields"><div class="field"><label>Hero heading</label><input value="Telecom Activities"></div>
 <div class="field"><label>Hero subtitle</label><input value="Building tomorrow’s connectivity today"></div>
 <div class="field"><label>Hero description</label><textarea>Design, deploy, and optimize robust telecom networks with our end-to-end solutions.</textarea></div>
-<div class="field"><label>About G-MAX</label><textarea>An Internet Service Provider (ISP) company registered in Rwanda with a license issued by Rwanda Utility Regulatory Agency (RURA) and in partnership with Korea Telecom Rwanda Networks (KTRN) to provide Internet access to end users.</textarea></div>
+</div></details></div>
+<div id="home-panel-company" role="tabpanel" aria-labelledby="home-tab-company" data-home-panel="company" hidden><div class="panel"><h2>About, mission and vision</h2><div class="field"><label>About G-MAX</label><textarea>An Internet Service Provider (ISP) company registered in Rwanda with a license issued by Rwanda Utility Regulatory Agency (RURA) and in partnership with Korea Telecom Rwanda Networks (KTRN) to provide Internet access to end users.</textarea></div>
 <div class="row"><div class="field"><label>Our Mission</label><textarea>We believe in looking towards the future with great visions and endless inventions in developing technologies, products and services to suit our customers’ needs both today and in the future to live up to the company’s motto – “Always Ahead”.</textarea></div><div class="field"><label>Our Vision</label><textarea>By constantly searching for technological innovations that will provide performance-enhancing solutions for our customers, and striving for the highest standards of service, we will continue to champion the advancement of Internet and Business Solutions Service Provider in Rwanda especially in services for corporate customers.</textarea></div></div>
 <div class="field"><label>Core Commitments</label><textarea>Knowing it all and knowing it right
 Reading customers' minds and minding our customers
 Understanding, delivering our commitments and being trustworthy</textarea></div>
-<div class="panel"><div class="panel-head"><h2>Why Choose G-MAX?</h2></div><div class="note">Edit the business principles. Use Homepage Sections to move or hide this section.</div><div class="field"><label>Section heading</label><input data-setting="homepage.principles.title"></div><div class="field"><label>Section introduction</label><input data-setting="homepage.principles.subtitle"></div><div class="field"><label>Stability</label><textarea data-setting="homepage.principles.stability"></textarea></div><div class="field"><label>Flexibility</label><textarea data-setting="homepage.principles.flexibility"></textarea></div><div class="field"><label>Dedication</label><textarea data-setting="homepage.principles.dedication"></textarea></div><button class="save" data-save>Save Principles</button><span class="status">Saved</span></div>
-<div class="panel"><div class="panel-head"><h2>Homepage Hero Slides</h2><button class="mini-btn" type="button" id="addHeroSlide">+ Add Slide</button></div><div class="note">These slides control the public homepage carousel. Edit the existing G-MAX slide content here; no code changes are needed.</div><div id="hero-slide-editor-list" class="list-editor"></div><button class="save" data-save>Save Slides</button><span class="status">Saved</span></div>
-<button class="save" data-save>Save Changes</button><span class="status">Saved</span></div><div class="panel"><div class="panel-head"><h2>Homepage Sections</h2></div>
+<button class="save" data-save>Save Changes</button><span class="status">Saved</span></div></div>
+<div id="home-panel-principles" role="tabpanel" aria-labelledby="home-tab-principles" data-home-panel="principles" hidden><div class="panel"><div class="panel-head"><h2>Why Choose G-MAX?</h2></div><div class="note">Edit the business principles. Use Homepage Sections to move or hide this section.</div><div class="field"><label>Section heading</label><input data-setting="homepage.principles.title"></div><div class="field"><label>Section introduction</label><input data-setting="homepage.principles.subtitle"></div><div class="field"><label>Stability</label><textarea data-setting="homepage.principles.stability"></textarea></div><div class="field"><label>Flexibility</label><textarea data-setting="homepage.principles.flexibility"></textarea></div><div class="field"><label>Dedication</label><textarea data-setting="homepage.principles.dedication"></textarea></div><button class="save" data-save>Save Principles</button><span class="status">Saved</span></div>
+</div>
+<div id="home-panel-sections" role="tabpanel" aria-labelledby="home-tab-sections" data-home-panel="sections" hidden><div class="panel"><div class="panel-head"><h2>Homepage Sections</h2></div>
 <div class="note">Drag sections to change their order. Use the eye checkbox to hide a section. Add a Custom Section for a new block of text, image and button without editing code.</div>
 <div id="layout-editor-list" class="layout-editor"></div>
 <div class="layout-add"><select id="layout-type"><option value="custom">Custom Section</option><option value="hero">Hero</option><option value="about">About G-MAX</option><option value="commitments">Core Commitments</option><option value="services">Our Services</option><option value="principles">Why Choose G-MAX?</option><option value="everywhere">We are everywhere</option><option value="pricing">Pricing</option><option value="faq">FAQ</option><option value="contact">Contact Us</option></select><button class="mini-btn" type="button" id="addLayoutSection">+ Add Section</button></div>
-</div></section>
+</div></div>
+</section>
 
 <section id="about" class="section"><div class="panel"><h2>About G-MAX</h2><div class="field"><label>G-MAX LTD description</label><textarea>An Internet Service Provider (ISP) company registered in Rwanda with a license issued by Rwanda Utility Regulatory Agency (RURA) and in partnership with Korea Telecom Rwanda Networks (KTRN) to provide Internet access to end users.</textarea></div><button class="save" data-save>Save Changes</button><span class="status">Saved</span></div></section>
 
@@ -663,13 +670,36 @@ Understanding, delivering our commitments and being trustworthy</textarea></div>
 <div class="field"><label>Everywhere image path</label><input data-setting="homepage.everywhere.image"></div>
 </div>
 <div class="panel"><h2>Footer</h2><div class="field"><label>Copyright text</label><input data-setting="footerCopyright"></div><button class="save" data-save>Save Settings</button><span class="status">Saved</span></div>
-</section><div class="publish-bar"><div class="publish-meta"><strong id="draftState">Checking draft…</strong><br><span id="publishedState">Checking published version…</span></div><div class="publish-actions"><span id="autosaveState" class="autosave-state">Autosave ready</span><button id="undoChanges" type="button" title="Undo last edit">↶ Undo</button><button id="redoChanges" type="button" title="Redo last edit">↷ Redo</button><button id="previewChanges" type="button">Preview</button><button id="discardChanges" type="button">Discard Draft</button><button id="revertChanges" class="danger" type="button">Revert Published</button><button id="publishChanges" class="publish" type="button">Publish Changes</button><button id="previewSite" class="btn-secondary" type="button">Preview Website</button><button id="logoutAdmin" type="button">Log out</button></div></div></main></div>
+</section></div><div class="publish-bar"><div class="publish-meta"><strong id="draftState">Checking draft…</strong><br><span id="publishedState">Checking published version…</span></div><div class="publish-actions"><span id="autosaveState" class="autosave-state">Autosave ready</span><button type="button" class="toolbar-save" data-save>Save Draft</button><button id="previewChanges" type="button">Preview</button><button id="publishChanges" class="publish" type="button">Publish</button><details class="publish-more"><summary aria-label="More publishing actions"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span>More</span></summary><div class="publish-menu"><button id="undoChanges" type="button" title="Undo last edit">↶ Undo</button><button id="redoChanges" type="button" title="Redo last edit">↷ Redo</button><button id="discardChanges" type="button">Discard Draft</button><button id="revertChanges" class="danger" type="button">Revert Published</button><button id="previewSite" class="btn-secondary" type="button">Preview Website</button><button id="logoutAdmin" type="button">Log out</button></div></details></div></div></main></div>
 <script>
 const DATA_URL='data/content.json', DRAFT_KEY='gmax-admin-draft-v1';
 let siteData=null;
 
 const pages=document.querySelectorAll('.section'),buttons=document.querySelectorAll('[data-page]'),title=document.querySelector('#title');
-function openPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));buttons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));title.textContent=id[0].toUpperCase()+id.slice(1);window.scrollTo({top:0,behavior:'smooth'});}
+function openPage(id){
+  if(!Array.from(pages).some(p=>p.id===id))return;
+  pages.forEach(p=>p.classList.toggle('active',p.id===id));
+  buttons.forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  title.textContent=id==='settings'?'Website Settings':id==='faq'?'FAQ':id[0].toUpperCase()+id.slice(1);
+  document.getElementById('adminWorkspace').scrollTop=0;
+  document.querySelector('.sidebar')?.classList.remove('mobile-open');
+  document.getElementById('mobileAdminToggle')?.setAttribute('aria-expanded','false');
+}
+function selectHomeTab(id,focus=false){
+  const tabs=Array.from(document.querySelectorAll('[data-home-tab]'));
+  if(!tabs.some(t=>t.dataset.homeTab===id))return;
+  tabs.forEach(t=>{const active=t.dataset.homeTab===id;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;if(active&&focus)t.focus()});
+  document.querySelectorAll('[data-home-panel]').forEach(p=>p.hidden=p.dataset.homePanel!==id);
+  document.getElementById('adminWorkspace').scrollTop=0;
+}
+document.querySelectorAll('[data-home-tab]').forEach(tab=>{
+  tab.addEventListener('click',()=>selectHomeTab(tab.dataset.homeTab));
+  tab.addEventListener('keydown',event=>{
+    const tabs=Array.from(document.querySelectorAll('[data-home-tab]')),i=tabs.indexOf(tab);
+    const next=event.key==='ArrowRight'?(i+1)%tabs.length:event.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:event.key==='Home'?0:event.key==='End'?tabs.length-1:-1;
+    if(next>=0){event.preventDefault();selectHomeTab(tabs[next].dataset.homeTab,true)}
+  });
+});
 buttons.forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));document.getElementById('mobileAdminToggle')?.addEventListener('click',()=>{
   const side=document.querySelector('.sidebar'),btn=document.getElementById('mobileAdminToggle');
   const open=side?.classList.toggle('mobile-open');btn?.setAttribute('aria-expanded',open?'true':'false');
@@ -718,19 +748,25 @@ function collectData(){
 }
 function heroSlideRow(s,i){
   const row=document.createElement('div');row.className='hero-slide-edit list-row';
-  row.innerHTML='<div class="list-row-head"><strong>Slide '+(i+1)+'</strong><button class="mini-btn" type="button" data-remove>Remove</button></div><div class="field"><label>Title</label><input data-slide-title></div><div class="field"><label>Subtitle</label><input data-slide-subtitle></div><div class="field"><label>Description</label><textarea data-slide-description></textarea></div><div class="row"><div class="field"><label>Button label</label><input data-slide-button></div><div class="field"><label>Button link</label><input data-slide-url></div></div>';
-  row.querySelector('[data-slide-title]').value=s?.title||'';row.querySelector('[data-slide-subtitle]').value=s?.subtitle||'';row.querySelector('[data-slide-description]').value=s?.description||'';row.querySelector('[data-slide-button]').value=s?.buttonLabel||'Read More';row.querySelector('[data-slide-url]').value=s?.url||'#services';
-  row.querySelector('[data-remove]').onclick=()=>{row.remove();renderHeroSlidesList()};
+  row.innerHTML='<div class="list-row-head"><button class="slide-toggle" type="button" aria-expanded="false"><i class="fa-solid fa-grip-lines" aria-hidden="true"></i><strong></strong><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="slide-actions"><button type="button" class="mini-btn" data-slide-up title="Move slide up" aria-label="Move slide up"><i class="fa-solid fa-arrow-up"></i></button><button type="button" class="mini-btn" data-slide-down title="Move slide down" aria-label="Move slide down"><i class="fa-solid fa-arrow-down"></i></button><button class="mini-btn slide-remove" type="button" data-remove title="Remove slide" aria-label="Remove slide"><i class="fa-solid fa-trash"></i></button></div></div><div class="slide-fields" hidden><div class="field"><label>Title</label><input data-slide-title></div><div class="field"><label>Subtitle</label><input data-slide-subtitle></div><div class="field"><label>Description</label><textarea data-slide-description></textarea></div><div class="row"><div class="field"><label>Button label</label><input data-slide-button></div><div class="field"><label>Button link</label><input data-slide-url></div></div></div>';
+  row.querySelector('[data-slide-title]').value=s?.title||'';row.querySelector('[data-slide-subtitle]').value=s?.subtitle||'';row.querySelector('[data-slide-description]').value=s?.description||'';row.querySelector('[data-slide-button]').value=s?.buttonLabel??'Read More';row.querySelector('[data-slide-url]').value=s?.url??'#services';
+  const toggle=row.querySelector('.slide-toggle'),fields=row.querySelector('.slide-fields');
+  toggle.onclick=()=>{const open=fields.hidden;fields.hidden=!open;toggle.setAttribute('aria-expanded',String(open))};
+  row.querySelector('[data-slide-title]').addEventListener('input',renderHeroSlidesList);
+  row.querySelector('[data-slide-up]').onclick=()=>{const prev=row.previousElementSibling;if(prev){row.parentElement.insertBefore(row,prev);renderHeroSlidesList();scheduleAutosave()}};
+  row.querySelector('[data-slide-down]').onclick=()=>{const next=row.nextElementSibling;if(next){row.parentElement.insertBefore(next,row);renderHeroSlidesList();scheduleAutosave()}};
+  row.querySelector('[data-remove]').onclick=()=>{row.remove();renderHeroSlidesList();scheduleAutosave()};
   return row;
 }
 function renderHeroSlidesList(){
-  document.querySelectorAll('#hero-slide-editor-list .hero-slide-edit').forEach((r,i)=>{const h=r.querySelector('.list-row-head strong');if(h)h.textContent='Slide '+(i+1)});
+  const rows=Array.from(document.querySelectorAll('#hero-slide-editor-list .hero-slide-edit'));
+  rows.forEach((r,i)=>{const h=r.querySelector('.list-row-head strong');if(h)h.textContent=(i+1)+'. '+(r.querySelector('[data-slide-title]').value.trim()||'Untitled slide');r.querySelector('[data-slide-up]').disabled=i===0;r.querySelector('[data-slide-down]').disabled=i===rows.length-1});
 }
 function renderHeroSlides(items){
   const box=document.getElementById('hero-slide-editor-list');if(!box)return;
   box.innerHTML='';(items||[]).forEach((s,i)=>box.appendChild(heroSlideRow(s,i)));
   renderHeroSlidesList();
-  const add=document.getElementById('addHeroSlide');if(add)add.onclick=()=>{box.appendChild(heroSlideRow({title:'New Slide',subtitle:'',description:'',buttonLabel:'Read More',url:'#services'},box.children.length));renderHeroSlidesList();scheduleAutosave()};
+  const add=document.getElementById('addHeroSlide');if(add)add.onclick=()=>{const row=heroSlideRow({title:'New Slide',subtitle:'',description:'',buttonLabel:'Read More',url:'#services'},box.children.length);box.appendChild(row);renderHeroSlidesList();row.querySelector('.slide-toggle').click();row.querySelector('[data-slide-title]').focus();scheduleAutosave()};
 }
 function serviceRow(s,i){
   const icons=['fa-solid fa-tower-broadcast','fa-solid fa-network-wired','fa-solid fa-video','fa-solid fa-laptop-code','fa-solid fa-server','fa-solid fa-shield-halved','fa-solid fa-wifi','fa-solid fa-cloud','fa-solid fa-satellite-dish','fa-solid fa-microchip'];
