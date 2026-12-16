@@ -638,3 +638,20 @@
   .gmax-principle h3 { margin-bottom: 4px; font-size: 17px; }
   .gmax-principle p { grid-column: 2; font-size: 14px; }
 }
+
+/* Rounded FAQ and Contact banners, retaining their existing colors and height. */
+#homepage-builder #faq > .page-hero,
+#homepage-builder #contact > .page-hero {
+  width: auto;
+  max-width: none;
+  margin-inline: 24px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+@media (max-width: 800px) {
+  #homepage-builder #faq > .page-hero,
+  #homepage-builder #contact > .page-hero {
+    margin-inline: 12px;
+    border-radius: 12px;
+  }
+}
