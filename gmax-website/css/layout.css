@@ -1,0 +1,117 @@
+/* G-MAX public layout system. Loaded after the legacy styles and motion layer.
+   Keep the brand palette, content, responsive navigation and animations intact. */
+:root {
+  --gmax-section-space: 52px;
+  --gmax-section-title: 36px;
+  --gmax-block-gap: 24px;
+  --gmax-grid-gap: 20px;
+  --gmax-card-padding: 24px;
+  --gmax-card-radius: 12px;
+}
+#homepage-builder .section:not(.hero) {
+  padding-block: var(--gmax-section-space);
+}
+#homepage-builder .everywhere-showcase {
+  padding-block: 0 var(--gmax-section-space);
+}
+#homepage-builder .about-showcase-grid,
+#homepage-builder .everywhere-grid {
+  gap: clamp(24px, 3vw, 40px);
+}
+#homepage-builder .about-showcase-copy { padding-inline: 0; }
+#homepage-builder .about-showcase-copy h2,
+#homepage-builder .services-showcase-title,
+#homepage-builder .everywhere-copy h2,
+#homepage-builder .custom-section-inner h2 {
+  font-size: var(--gmax-section-title);
+  line-height: 1.2;
+  letter-spacing: -.45px;
+  margin-block: 0 var(--gmax-block-gap);
+}
+#homepage-builder .about-lead,
+#homepage-builder .everywhere-copy p,
+#homepage-builder .custom-section-text {
+  font-size: 16px;
+  line-height: 1.72;
+}
+#homepage-builder .about-lead { margin-bottom: 20px; }
+#homepage-builder .mission-vision { margin: 0 0 20px; padding: 14px 16px; }
+#homepage-builder .mission-vision-controls { gap: 10px; margin-bottom: 0; }
+#homepage-builder .mission-vision-panel:not([hidden]) { padding-top: 12px; }
+#homepage-builder .showcase-commitments { padding: 0; }
+#homepage-builder .showcase-commitments h3 {
+  font-size: 26px;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+#homepage-builder .showcase-commitments li {
+  font-size: 16px;
+  line-height: 1.65;
+  margin-bottom: 6px;
+  padding-left: 26px;
+}
+#homepage-builder .promo-grid { gap: 14px; }
+#homepage-builder .promo-image { border-radius: var(--gmax-card-radius); }
+#homepage-builder .services-showcase-title::after,
+#homepage-builder .everywhere-copy h2::after { width: 48px; height: 3px; margin-top: 10px; }
+#homepage-builder .service-grid { gap: var(--gmax-grid-gap); align-items: stretch; }
+#homepage-builder .service-card {
+  min-height: 0;
+  min-width: 0;
+  padding: var(--gmax-card-padding);
+  border-radius: var(--gmax-card-radius);
+}
+#homepage-builder .service-card .service-icon { height: 40px; margin-bottom: 16px; display: flex; align-items: center; }
+#homepage-builder .service-icon i { font-size: 36px; line-height: 1; }
+#homepage-builder .service-icon svg { width: 40px; height: 40px; }
+#homepage-builder .service-card h3 { min-height: 0; font-size: 20px; line-height: 1.35; margin: 0 0 12px; overflow-wrap: anywhere; }
+#homepage-builder .service-card p { font-size: 15px; line-height: 1.65; }
+#homepage-builder .service-card p+p { margin-top: 8px; }
+#homepage-builder .service-card .service-read-more { align-self: flex-start; margin-top: 16px; }
+#homepage-builder .service-card:has(.service-read-more) p:last-of-type { margin-bottom: auto; }
+#homepage-builder .page-hero,
+#homepage-builder #faq > .page-hero { height: 136px; min-height: 136px; }
+#homepage-builder .page-hero h1 { font-size: 34px; line-height: 1.2; }
+#homepage-builder .content-page,
+#homepage-builder #faq > .content-page { padding-block: 36px; }
+#homepage-builder .pricing-tabs { gap: 8px; margin-bottom: 20px; }
+#homepage-builder .faq-page details { margin-bottom: 8px; }
+#homepage-builder .contact-grid { gap: 32px; }
+#homepage-builder .contact-details h2 { font-size: 30px; margin-bottom: 16px; }
+.site-footer { min-height: 0; }
+.site-footer .footer-content { gap: 24px; }
+.whatsapp-widget { right: 20px; bottom: 76px; }
+.whatsapp-widget span { display: none; }
+.whatsapp-widget strong { width: 48px; height: 48px; font-size: 26px; }
+.scroll-down-widget { right: 22px; bottom: 20px; width: 44px; height: 44px; font-size: 16px; }
+.whatsapp-widget:focus-visible, .scroll-down-widget:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+@media (hover:hover) and (pointer:fine) {
+  .whatsapp-widget:hover span, .whatsapp-widget:focus-visible span { display: block; position: absolute; right: 58px; white-space: nowrap; font-size: 13px; padding: 8px 12px; }
+}
+@media (max-width: 1050px) {
+  :root { --gmax-section-space: 40px; --gmax-section-title: 32px; --gmax-grid-gap: 18px; --gmax-card-padding: 22px; }
+  #homepage-builder .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 800px) {
+  #homepage-builder .contact-grid { gap: 24px; }
+  #homepage-builder .page-hero, #homepage-builder #faq > .page-hero { height: 120px; min-height: 120px; }
+  #homepage-builder .page-hero h1 { font-size: 30px; }
+  #homepage-builder .content-page, #homepage-builder #faq > .content-page { padding-block: 28px; }
+}
+@media (max-width: 560px) {
+  :root { --gmax-section-space: 28px; --gmax-section-title: 28px; --gmax-block-gap: 18px; --gmax-grid-gap: 14px; --gmax-card-padding: 20px; }
+  #homepage-builder .about-showcase-grid, #homepage-builder .everywhere-grid { gap: 22px; }
+  #homepage-builder .promo-grid { gap: 10px; }
+  #homepage-builder .service-grid { grid-template-columns: minmax(0,1fr); }
+  #homepage-builder .service-card h3 { font-size: 19px; }
+  #homepage-builder .service-card .service-icon { margin-bottom: 12px; }
+  #homepage-builder .showcase-commitments h3 { font-size: 23px; }
+  #homepage-builder .showcase-commitments li, #homepage-builder .about-lead, #homepage-builder .everywhere-copy p { font-size: 15px; }
+  #homepage-builder .page-hero, #homepage-builder #faq > .page-hero { height: 108px; min-height: 108px; }
+  #homepage-builder .page-hero h1 { font-size: 26px; padding-inline: 16px; }
+  #homepage-builder .content-page, #homepage-builder #faq > .content-page { padding-block: 24px; }
+  #homepage-builder .contact-details h2 { font-size: 26px; }
+  .site-footer .footer-content { gap: 18px; }
+  .whatsapp-widget { right: 12px; bottom: 72px; }
+  .scroll-down-widget { right: 14px; bottom: 16px; }
+}
