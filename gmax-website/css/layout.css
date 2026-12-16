@@ -177,6 +177,9 @@
   min-width: 100cqw;
   gap: 30px;
   padding-inline-end: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: visible;
 }
@@ -207,7 +210,7 @@
   outline-offset: -1px;
 }
 @media (max-width: 800px) {
-  .topbar .topbar-contact.gmax-ticker-group { gap: 22px; padding-inline-end: 28px; }
+  .topbar .topbar-contact.gmax-ticker-group { gap: 22px; padding-inline-end: 28px; font-size: 12px; }
 }
 @supports not (width: 1cqw) {
   .topbar .gmax-ticker-window { overflow-x: auto; }
