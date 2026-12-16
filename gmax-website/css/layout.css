@@ -705,3 +705,48 @@
 @media (prefers-reduced-motion: reduce) {
   .site-header .site-nav a:after { transition: none; }
 }
+
+/* Mobile pricing: current category + upcoming category; no scrolling or timers. */
+#homepage-builder #pricing .price-panel[hidden] { display: none; }
+@media (max-width: 800px) {
+  #homepage-builder #pricing .pricing-tabs {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 0;
+    overflow: visible;
+    border-bottom: 0;
+  }
+  #homepage-builder #pricing .pricing-tabs.gmax-pricing-ready > .pricing-tab {
+    display: none;
+  }
+  #homepage-builder #pricing .pricing-tabs.gmax-pricing-ready > .pricing-tab.active,
+  #homepage-builder #pricing .pricing-tabs.gmax-pricing-ready > .pricing-tab.gmax-pricing-upcoming {
+    display: flex;
+  }
+  #homepage-builder #pricing .pricing-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 9px 8px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  #homepage-builder #pricing .pricing-tab.active { order: 0; }
+  #homepage-builder #pricing .pricing-tab.gmax-pricing-upcoming { order: 1; }
+  #homepage-builder #pricing .pricing-tab:focus-visible {
+    outline: 2px solid #246b28;
+    outline-offset: -3px;
+  }
+  #homepage-builder #pricing .pricing-table-wrap { max-width: 100%; }
+}

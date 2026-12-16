@@ -61,22 +61,7 @@ function initGmaxInteractions(){
     });
   });
 
-  /* Pricing is rendered asynchronously by content-loader.js.
-     Use one delegated handler so tabs work even when the pricing DOM
-     is created after main.js has already initialized. */
-  if(!window.gmaxPricingTabsBound){
-    window.gmaxPricingTabsBound=true;
-    document.addEventListener('click',event=>{
-      const tab=event.target.closest('.pricing-tab');
-      if(!tab)return;
-      document.querySelectorAll('.pricing-tab,.price-panel').forEach(el=>el.classList.remove('active'));
-      document.querySelectorAll('.pricing-tab').forEach(item=>item.setAttribute('aria-selected','false'));
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected','true');
-      const panel=document.getElementById(tab.dataset.target);
-      if(panel)panel.classList.add('active');
-    });
-  }
+  initGmaxPricingNavigation();
 
   document.querySelectorAll('.faq-page details').forEach(detail=>{
     if(detail.dataset.bound==='1')return;
@@ -109,6 +94,61 @@ function initGmaxInteractions(){
   initGmaxActiveNavigation();
 }
 
+
+/* Keep the selected pricing table open until explicit visitor activation.
+   Mobile shows the selected category and its next real category, in a loop. */
+function selectGmaxPricingTab(list,selected){
+  const tabs=Array.from(list.querySelectorAll('.pricing-tab'));
+  if(!tabs.includes(selected)||!tabs.length)return false;
+  const page=list.closest('.pricing-page');
+  const panels=Array.from(page?.querySelectorAll('.price-panel')||[]);
+  if(!panels.some(panel=>panel.id===selected.dataset.target))return false;
+  const next=tabs[(tabs.indexOf(selected)+1)%tabs.length];
+  tabs.forEach((tab,i)=>{
+    const active=tab===selected;
+    tab.classList.toggle('active',active);
+    tab.classList.toggle('gmax-pricing-upcoming',tab===next&&!active);
+    tab.setAttribute('aria-selected',String(active));
+    tab.id='gmax-pricing-tab-'+tab.dataset.target;
+    tab.setAttribute('aria-controls',tab.dataset.target);
+    tab.tabIndex=active?0:-1;
+  });
+  panels.forEach(panel=>{
+    const active=panel.id===selected.dataset.target;
+    panel.classList.toggle('active',active);
+    panel.hidden=!active;
+    panel.setAttribute('aria-labelledby','gmax-pricing-tab-'+panel.id);
+  });
+  list.classList.add('gmax-pricing-ready');
+  return true;
+}
+function initGmaxPricingNavigation(){
+  document.querySelectorAll('.pricing-tabs').forEach(list=>{
+    const selected=list.querySelector('.pricing-tab.active')||list.querySelector('.pricing-tab');
+    if(selected)selectGmaxPricingTab(list,selected);
+  });
+  if(window.gmaxPricingTabsBound)return;
+  window.gmaxPricingTabsBound=true;
+  document.addEventListener('click',event=>{
+    const tab=event.target.closest('.pricing-tab');
+    const list=tab?.closest('.pricing-tabs');
+    if(list)selectGmaxPricingTab(list,tab);
+  });
+  document.addEventListener('keydown',event=>{
+    const tab=event.target.closest('.pricing-tab');
+    const list=tab?.closest('.pricing-tabs');
+    if(!list||!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+    const all=Array.from(list.querySelectorAll('.pricing-tab'));
+    const mobile=window.matchMedia('(max-width: 800px)').matches;
+    const tabs=mobile?all.filter(t=>t.classList.contains('active')).concat(all.filter(t=>t.classList.contains('gmax-pricing-upcoming'))):all;
+    const index=tabs.indexOf(tab);
+    if(index<0||!tabs.length)return;
+    const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    event.preventDefault();
+    // Focus only. Enter/Space activates the real button through its native click.
+    tabs[next].focus();
+  });
+}
 
 /* Select one link using actual section positions, not menu order or offset parents. */
 function chooseGmaxNav(entries,marker,atBottom){
