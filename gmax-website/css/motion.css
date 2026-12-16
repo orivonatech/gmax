@@ -31,3 +31,9 @@
  .gmax-scroll-progress { display:none; }
  .service-card:hover,.service-card:focus-within,.service-card:hover .service-icon,.promo-image:hover img,.everywhere-image:hover img,.whatsapp-widget:hover strong { transform:none!important; }
 }
+
+/* Prevent footer flash during initial loading */
+#home {
+    min-height: 100vh;
+    min-height: 100svh;
+}
