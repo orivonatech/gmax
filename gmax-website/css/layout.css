@@ -11,13 +11,42 @@
 #homepage-builder .section:not(.hero) {
   padding-block: var(--gmax-section-space);
 }
-#homepage-builder .everywhere-showcase {
-  padding-block: 0 var(--gmax-section-space);
+/* Match the specificity of the general section spacing rule. */
+#homepage-builder .section.services-preview {
+  padding-bottom: 24px;
+}
+#homepage-builder .section.everywhere-showcase {
+  padding-block: 12px 32px;
 }
 #homepage-builder .about-showcase-grid,
 #homepage-builder .everywhere-grid {
   gap: clamp(24px, 3vw, 40px);
 }
+/* Compact coverage block: no oversized image card or heavy shadow. */
+#homepage-builder .everywhere-grid {
+  grid-template-columns: minmax(0,320px) minmax(0,1fr);
+  max-width: 840px;
+  gap: 32px;
+  align-items: center;
+}
+#homepage-builder .everywhere-image.single {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  background: transparent;
+}
+#homepage-builder .everywhere-image.single img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+#homepage-builder .everywhere-copy { padding: 0; }
+#homepage-builder .everywhere-copy h2:last-child { margin-bottom: 0; }
+#homepage-builder .everywhere-copy p:empty { display: none; }
 #homepage-builder .about-showcase-copy { padding-inline: 0; }
 #homepage-builder .about-showcase-copy h2,
 #homepage-builder .services-showcase-title,
@@ -54,19 +83,19 @@
 #homepage-builder .promo-image { border-radius: var(--gmax-card-radius); }
 #homepage-builder .services-showcase-title::after,
 #homepage-builder .everywhere-copy h2::after { width: 48px; height: 3px; margin-top: 10px; }
-#homepage-builder .service-grid { gap: var(--gmax-grid-gap); align-items: stretch; }
+#homepage-builder .service-grid { gap: 16px; align-items: stretch; }
 #homepage-builder .service-card {
   min-height: 0;
   min-width: 0;
-  padding: var(--gmax-card-padding);
+  padding: 18px;
   border-radius: var(--gmax-card-radius);
 }
-#homepage-builder .service-card .service-icon { height: 40px; margin-bottom: 16px; display: flex; align-items: center; }
-#homepage-builder .service-icon i { font-size: 36px; line-height: 1; }
-#homepage-builder .service-icon svg { width: 40px; height: 40px; }
-#homepage-builder .service-card h3 { min-height: 0; font-size: 20px; line-height: 1.35; margin: 0 0 12px; overflow-wrap: anywhere; }
-#homepage-builder .service-card p { font-size: 15px; line-height: 1.65; }
-#homepage-builder .service-card p+p { margin-top: 8px; }
+#homepage-builder .service-card .service-icon { height: 34px; margin-bottom: 12px; display: flex; align-items: center; }
+#homepage-builder .service-icon i { font-size: 32px; line-height: 1; }
+#homepage-builder .service-icon svg { width: 34px; height: 34px; }
+#homepage-builder .service-card h3 { min-height: 0; font-size: 18px; line-height: 1.35; margin: 0 0 10px; overflow-wrap: anywhere; }
+#homepage-builder .service-card p { font-size: 15px; line-height: 1.55; }
+#homepage-builder .service-card p+p { margin-top: 6px; }
 #homepage-builder .service-card .service-read-more { align-self: flex-start; margin-top: 16px; }
 #homepage-builder .service-card:has(.service-read-more) p:last-of-type { margin-bottom: auto; }
 #homepage-builder .page-hero,
@@ -93,6 +122,8 @@
   #homepage-builder .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 800px) {
+  #homepage-builder .everywhere-grid { grid-template-columns: minmax(0,280px) minmax(0,1fr); gap: 24px; }
+  #homepage-builder .everywhere-image.single { max-width: 280px; }
   #homepage-builder .contact-grid { gap: 24px; }
   #homepage-builder .page-hero, #homepage-builder #faq > .page-hero { height: 120px; min-height: 120px; }
   #homepage-builder .page-hero h1 { font-size: 30px; }
@@ -103,7 +134,14 @@
   #homepage-builder .about-showcase-grid, #homepage-builder .everywhere-grid { gap: 22px; }
   #homepage-builder .promo-grid { gap: 10px; }
   #homepage-builder .service-grid { grid-template-columns: minmax(0,1fr); }
-  #homepage-builder .service-card h3 { font-size: 19px; }
+  #homepage-builder .section.services-preview { padding-bottom: 18px; }
+  #homepage-builder .section.everywhere-showcase { padding-block: 8px 24px; }
+  #homepage-builder .everywhere-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  #homepage-builder .everywhere-copy { text-align: center; }
+  #homepage-builder .everywhere-copy h2 { margin-bottom: 12px; }
+  #homepage-builder .everywhere-copy h2::after { margin-inline: auto; }
+  #homepage-builder .service-card { padding: 16px; }
+  #homepage-builder .service-card h3 { font-size: 18px; }
   #homepage-builder .service-card .service-icon { margin-bottom: 12px; }
   #homepage-builder .showcase-commitments h3 { font-size: 23px; }
   #homepage-builder .showcase-commitments li, #homepage-builder .about-lead, #homepage-builder .everywhere-copy p { font-size: 15px; }
