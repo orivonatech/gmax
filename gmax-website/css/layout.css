@@ -258,3 +258,58 @@
     width: calc(100% - 32px);
   }
 }
+
+/* G-MAX pricing: restrained orange accents, accessible green, compact rows. */
+#pricing .pricing-table-wrap {
+  border: 1px solid #dbe8da;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(17,17,17,.06);
+}
+#pricing .pricing-table { min-width: 0; table-layout: fixed; }
+#pricing .pricing-table th {
+  background: #246b28;
+  color: #fff;
+  border-bottom: 3px solid var(--orange);
+  padding: 14px 18px;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+#pricing .pricing-table th:nth-child(1) { width: 40%; }
+#pricing .pricing-table th:nth-child(2) { width: 25%; }
+#pricing .pricing-table th:nth-child(3) { width: 35%; }
+#pricing .pricing-table td {
+  padding: 12px 18px;
+  border-top: 1px solid #e1ebe0;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+#pricing .pricing-table tbody tr:nth-child(odd) { background: #fff; }
+#pricing .pricing-table tbody tr:nth-child(even) { background: #f1f8ef; }
+#pricing .pricing-table tbody tr:hover { background: #fff2e5; }
+#pricing .pricing-table td:first-child {
+  color: #984309;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#pricing .pricing-table td:nth-child(2) { color: #454545; }
+#pricing .pricing-table td:nth-child(3) { color: #246b28; font-weight: 600; }
+#pricing .pricing-table td.gmax-bundle-unspecified { color: #5e655c; font-weight: 400; font-size: .875rem; }
+#pricing .pricing-tab {
+  border: 1px solid #dbe8da;
+  background: #f1f8ef;
+  color: #246b28;
+  min-height: 40px;
+  border-radius: 8px;
+}
+#pricing .pricing-tab:hover { background: #fff2e5; color: #984309; border-color: #f58220; }
+#pricing .pricing-tab.active { background: #f58220; border-color: #f58220; color: #111; }
+@media(max-width:560px) {
+  #pricing .pricing-table th { padding: 11px 8px; font-size: 10px; letter-spacing: .2px; }
+  #pricing .pricing-table td { padding: 11px 8px; font-size: 13px; }
+  #pricing .pricing-table td.gmax-bundle-unspecified { font-size: 12px; }
+  #pricing .pricing-table th:nth-child(1) { width: 40%; }
+  #pricing .pricing-table th:nth-child(2) { width: 27%; }
+  #pricing .pricing-table th:nth-child(3) { width: 33%; }
+}
