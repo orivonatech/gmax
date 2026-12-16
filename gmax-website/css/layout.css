@@ -313,3 +313,50 @@
   #pricing .pricing-table th:nth-child(2) { width: 27%; }
   #pricing .pricing-table th:nth-child(3) { width: 33%; }
 }
+
+/* Contact: balanced, compact two-column layout using the pricing palette. */
+#homepage-builder #contact > .page-hero {
+  height: auto;
+  min-height: 112px;
+  padding: 20px 16px;
+  background: #246b28;
+}
+#homepage-builder #contact > .page-hero::after { content: none; }
+#contact .contact-banner-subtitle { color: #fff; font-size: 15px; line-height: 1.5; margin: 7px 0 0; }
+#homepage-builder #contact .contact-grid {
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  max-width: 1100px;
+  gap: 36px;
+  align-items: start;
+}
+#contact .contact-details { padding: 10px 0 0; }
+#contact .contact-intro { font-size: 16px; line-height: 1.7; margin-bottom: 22px; }
+#contact .gmax-contact-list { display: grid; gap: 14px; margin: 0; font-style: normal; }
+#contact .gmax-contact-item { display: flex; gap: 12px; align-items: flex-start; min-width: 0; color: #333; }
+#contact .gmax-contact-item[hidden] { display: none; }
+#contact .gmax-contact-item > i { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 8px; color: #246b28; background: #edf5eb; font-size: 16px; }
+#contact .gmax-contact-item > span { min-width: 0; display: grid; gap: 2px; font-size: 14px; overflow-wrap: anywhere; }
+#contact .gmax-contact-item strong { color: #246b28; font-size: 14px; font-weight: 700; }
+#contact .gmax-contact-item:hover [data-contact-value] { color: #984309; text-decoration: underline; }
+#contact .contact-form-wrap { width: 100%; max-width: none; margin: 0; padding: 24px; background: #f4f8f3; border: 1px solid #dbe8da; border-radius: 12px; box-shadow: none; }
+#contact .contact-form-title { color: #246b28; font-size: 22px; margin-bottom: 18px; }
+#contact .contact-form { gap: 14px; }
+#contact .contact-field label { text-transform: none; letter-spacing: 0; font-size: 13px; }
+#contact .contact-field input,#contact .contact-field textarea { border-color: #cadaca; border-radius: 7px; font-size: 16px; }
+#contact .contact-field textarea { min-height: 104px; }
+#contact .contact-submit { flex-wrap: wrap; }
+#contact .contact-submit .btn { background: #f58220; color: #111; min-height: 44px; }
+#contact .contact-submit .btn:hover { background: #df7417; }
+#contact .contact-email-note { grid-column: 1/-1; margin: 0; font-size: 12px; line-height: 1.5; color: #4b594a; }
+#contact .contact-form-status:empty { display: none; }
+@media(max-width:800px) {
+  #homepage-builder #contact .contact-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  #contact .contact-details { padding: 0; }
+  #contact .contact-form-wrap { padding: 20px; }
+}
+@media(max-width:560px) {
+  #homepage-builder #contact > .page-hero { min-height: 96px; padding: 16px; }
+  #contact .contact-banner-subtitle { font-size: 13px; }
+  #contact .contact-form-wrap { padding: 16px; }
+  #contact .contact-submit .btn { width: 100%; }
+}
