@@ -144,7 +144,7 @@ function initGmaxMotion(){
     preference.addEventListener?.('change',()=>{if(preference.matches)state.running.forEach(animation=>animation.cancel());});
   }
   const state=window.gmaxMotionState;
-  const selectors='.about-showcase-copy h2,.about-lead,.promo-image,.showcase-commitments li,.services-showcase-title,.service-card,.everywhere-image,.everywhere-copy,.page-hero h1,.faq-page details,.contact-details,.custom-section-inner,.footer-brand,.footer-nav,.footer-contact';
+  const selectors='.about-showcase-copy h2,.about-lead,.promo-image,.showcase-commitments li,.services-showcase-title,.service-card,.gmax-principles-heading,.gmax-principle,.everywhere-image,.everywhere-copy,.page-hero h1,.faq-page details,.contact-details,.custom-section-inner,.footer-brand,.footer-nav,.footer-contact';
   document.querySelectorAll(selectors).forEach((el,i)=>{
     if(el.dataset.gmaxMotionBound)return;
     el.dataset.gmaxMotionBound='1';el.dataset.gmaxMotionDelay=String((i%4)*45);

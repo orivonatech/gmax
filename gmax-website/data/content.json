@@ -62,6 +62,12 @@
         "enabled": true
       },
       {
+        "id": "principles",
+        "type": "principles",
+        "label": "Why Choose G-MAX?",
+        "enabled": true
+      },
+      {
         "id": "everywhere",
         "type": "everywhere",
         "label": "We are everywhere",
@@ -122,7 +128,14 @@
         "buttonLabel": "Read More",
         "url": "#services"
       }
-    ]
+    ],
+    "principles": {
+      "title": "Why Choose G-MAX?",
+      "subtitle": "Our principles for delivering reliable business solutions.",
+      "stability": "Providing quality and stable network systems with high system security.",
+      "flexibility": "Developing various services and solutions that are flexible, customizable to business needs, and can answer every corporate customer's need.",
+      "dedication": "Providing quality after-sale services, consultations, and quick problem-solving by a 24/7 team of experts."
+    }
   },
   "about": {
     "description": "G-MAX Ltd is an Internet Service Provider registered in Rwanda. The company states that it is licensed by the Rwanda Utility Regulatory Agency (RURA) and partners with Korea Telecom Rwanda Networks (KTRN) to provide internet access to end users. G-MAX also provides internet and IT solutions for corporate customers, guided by stability, flexibility, and dedication to customer service.",
@@ -269,10 +282,6 @@
     {
       "question": "Does G-MAX provide 24/7 support?",
       "answer": "Yes. G-MAX provides support through its team of experts 24 hours a day, 7 days a week."
-    },
-    {
-      "question": "What principles guide G-MAX Ltd's services for corporate customers?",
-      "answer": "G-MAX Ltd's services for corporate customers are guided by these principles:\nStability: Providing quality and stable network systems with high system security.\nFlexibility: Developing various services and solutions that are flexible, customizable to business needs, and can answer every corporate customer's need.\nDedication: Providing quality after-sale services, consultations, and quick problem-solving by a 24/7 team of experts."
     }
   ],
   "contact": {

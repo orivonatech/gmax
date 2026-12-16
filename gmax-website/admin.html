@@ -565,11 +565,12 @@ html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
 <div class="field"><label>Core Commitments</label><textarea>Knowing it all and knowing it right
 Reading customers' minds and minding our customers
 Understanding, delivering our commitments and being trustworthy</textarea></div>
+<div class="panel"><div class="panel-head"><h2>Why Choose G-MAX?</h2></div><div class="note">Edit the business principles. Use Homepage Sections to move or hide this section.</div><div class="field"><label>Section heading</label><input data-setting="homepage.principles.title"></div><div class="field"><label>Section introduction</label><input data-setting="homepage.principles.subtitle"></div><div class="field"><label>Stability</label><textarea data-setting="homepage.principles.stability"></textarea></div><div class="field"><label>Flexibility</label><textarea data-setting="homepage.principles.flexibility"></textarea></div><div class="field"><label>Dedication</label><textarea data-setting="homepage.principles.dedication"></textarea></div><button class="save" data-save>Save Principles</button><span class="status">Saved</span></div>
 <div class="panel"><div class="panel-head"><h2>Homepage Hero Slides</h2><button class="mini-btn" type="button" id="addHeroSlide">+ Add Slide</button></div><div class="note">These slides control the public homepage carousel. Edit the existing G-MAX slide content here; no code changes are needed.</div><div id="hero-slide-editor-list" class="list-editor"></div><button class="save" data-save>Save Slides</button><span class="status">Saved</span></div>
 <button class="save" data-save>Save Changes</button><span class="status">Saved</span></div><div class="panel"><div class="panel-head"><h2>Homepage Sections</h2></div>
 <div class="note">Drag sections to change their order. Use the eye checkbox to hide a section. Add a Custom Section for a new block of text, image and button without editing code.</div>
 <div id="layout-editor-list" class="layout-editor"></div>
-<div class="layout-add"><select id="layout-type"><option value="custom">Custom Section</option><option value="hero">Hero</option><option value="about">About G-MAX</option><option value="commitments">Core Commitments</option><option value="services">Our Services</option><option value="everywhere">We are everywhere</option><option value="pricing">Pricing</option><option value="faq">FAQ</option><option value="contact">Contact Us</option></select><button class="mini-btn" type="button" id="addLayoutSection">+ Add Section</button></div>
+<div class="layout-add"><select id="layout-type"><option value="custom">Custom Section</option><option value="hero">Hero</option><option value="about">About G-MAX</option><option value="commitments">Core Commitments</option><option value="services">Our Services</option><option value="principles">Why Choose G-MAX?</option><option value="everywhere">We are everywhere</option><option value="pricing">Pricing</option><option value="faq">FAQ</option><option value="contact">Contact Us</option></select><button class="mini-btn" type="button" id="addLayoutSection">+ Add Section</button></div>
 </div></section>
 
 <section id="about" class="section"><div class="panel"><h2>About G-MAX</h2><div class="field"><label>G-MAX LTD description</label><textarea>An Internet Service Provider (ISP) company registered in Rwanda with a license issued by Rwanda Utility Regulatory Agency (RURA) and in partnership with Korea Telecom Rwanda Networks (KTRN) to provide Internet access to end users.</textarea></div><button class="save" data-save>Save Changes</button><span class="status">Saved</span></div></section>
@@ -772,7 +773,7 @@ function renumberLayout(){document.querySelectorAll('#layout-editor-list .layout
 function renderLayout(items){
   const box=document.getElementById('layout-editor-list');if(!box)return;box.innerHTML='';(items||[]).forEach((sec,i)=>box.appendChild(layoutRow(sec,i)));renumberLayout();
   box.ondragover=e=>{e.preventDefault();const dragging=box.querySelector('.dragging');if(!dragging)return;const rows=[...box.querySelectorAll('.layout-row:not(.dragging)')];const next=rows.find(r=>e.clientY<r.getBoundingClientRect().top+r.getBoundingClientRect().height/2);if(next)box.insertBefore(dragging,next);else box.appendChild(dragging);renumberLayout()};
-  const add=document.getElementById('addLayoutSection');if(add)add.onclick=()=>{const type=document.getElementById('layout-type').value;const labels={hero:'Hero',about:'About G-MAX',commitments:'Core Commitments',services:'Our Services',everywhere:'We are everywhere',pricing:'Pricing',faq:'FAQ',contact:'Contact Us',custom:'New Custom Section'};const sec={id:'section-'+Date.now(),type,label:labels[type]||'New Section',enabled:true};if(type==='custom')Object.assign(sec,{title:'New Section',subtitle:'',text:'Add your content here.',image:'',buttonLabel:'',buttonUrl:''});box.appendChild(layoutRow(sec,box.children.length));renumberLayout()};
+  const add=document.getElementById('addLayoutSection');if(add)add.onclick=()=>{const type=document.getElementById('layout-type').value;const labels={hero:'Hero',about:'About G-MAX',commitments:'Core Commitments',services:'Our Services',principles:'Why Choose G-MAX?',everywhere:'We are everywhere',pricing:'Pricing',faq:'FAQ',contact:'Contact Us',custom:'New Custom Section'};const sec={id:'section-'+Date.now(),type,label:labels[type]||'New Section',enabled:true};if(type==='custom')Object.assign(sec,{title:'New Section',subtitle:'',text:'Add your content here.',image:'',buttonLabel:'',buttonUrl:''});box.appendChild(layoutRow(sec,box.children.length));renumberLayout()};
 }
 function renderMedia(data){
   const box=document.getElementById('media-editor-list');if(!box)return;
@@ -812,7 +813,30 @@ function addPricingRow(body,values){
   const cols=Math.max(1,body.closest('table').querySelectorAll('thead th').length-1);const vals=values||[];while(vals.length<cols)vals.push('');const tr=document.createElement('tr');vals.slice(0,cols).forEach(v=>{const td=document.createElement('td');const input=document.createElement('input');input.value=v||'';td.appendChild(input);tr.appendChild(td)});
   const action=document.createElement('td');const b=document.createElement('button');b.type='button';b.className='mini-btn';b.textContent='Remove';b.onclick=()=>tr.remove();action.appendChild(b);tr.appendChild(action);body.appendChild(tr);
 }
+function migratePrinciplesDraft(data){
+  const h=data?.homepage;
+  if(!h||h.principles||!Array.isArray(data.faq)||!Array.isArray(h.layout))return data;
+  const i=data.faq.findIndex(x=>x?.question==="What principles guide G-MAX Ltd's services for corporate customers?");
+  if(i<0)return data;
+  const rows=String(data.faq[i].answer||'').split(/\r?\n/);
+  const values={};
+  for(const label of ['Stability','Flexibility','Dedication']){
+    const row=rows.find(x=>x.startsWith(label+':'));
+    if(!row||!row.slice(label.length+1).trim())return data;
+    values[label.toLowerCase()]=row.slice(label.length+1).trim();
+  }
+  h.principles={title:'Why Choose G-MAX?',subtitle:'Our principles for delivering reliable business solutions.',...values};
+  if(!h.layout.some(x=>x.type==='principles')){
+    const index=h.layout.findIndex(x=>x.type==='services');
+    const entry={id:'principles',type:'principles',label:'Why Choose G-MAX?',enabled:true};
+    if(h.layout.some(x=>x.id===entry.id))entry.id='gmax-business-principles';
+    h.layout.splice(index>=0?index+1:h.layout.length,0,entry);
+  }
+  data.faq.splice(i,1);
+  return data;
+}
 function populate(data){
+  data=migratePrinciplesDraft(data);
   siteData=structuredClone(data);updateStats(data);
   setField('Hero heading',getPath(data,'homepage.heroHeading'));setField('Hero subtitle',getPath(data,'homepage.heroSubtitle'));setField('Hero description',getPath(data,'homepage.heroDescription'));setField('About G-MAX',getPath(data,'homepage.about'));setField('Our Mission',getPath(data,'homepage.mission'));setField('Our Vision',getPath(data,'homepage.vision'));setField('Core Commitments',(data.homepage?.commitments||[]).join('\n'));setField('G-MAX LTD description',getPath(data,'about.description'));setField('Office Address',getPath(data,'contact.address'));setField('Email',getPath(data,'contact.email'));setField('Phone',getPath(data,'contact.phone'));
   renderHeroSlides(data.homepage?.heroSlides||[]);renderServices(data.services||[]);renderFaq(data.faq||[]);renderMedia(data);renderSettings(data);renderLayout(data.homepage?.layout||[]);

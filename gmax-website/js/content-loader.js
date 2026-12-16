@@ -100,6 +100,24 @@ function bindMissionVision(){
   });
 }
 function optimizePublicImages(){document.querySelectorAll('#homepage-builder img').forEach(img=>{img.loading='lazy';img.decoding='async'})}
+function renderGmaxPrinciples(h){
+  const p=h.principles||{};
+  const section=document.createElement('section');section.className='section gmax-principles';section.id='principles';
+  const wrap=document.createElement('div');wrap.className='container gmax-principles-inner';
+  const header=document.createElement('header');header.className='gmax-principles-heading';
+  const title=document.createElement('h2');text(title,p.title||'Why Choose G-MAX?');header.appendChild(title);
+  if(p.subtitle){const subtitle=document.createElement('p');text(subtitle,p.subtitle);header.appendChild(subtitle)}
+  const grid=document.createElement('div');grid.className='gmax-principles-grid';
+  [['stability','Stability','fa-solid fa-shield-halved'],['flexibility','Flexibility','fa-solid fa-sliders'],['dedication','Dedication','fa-solid fa-headset']].forEach(([key,label,iconClass])=>{
+    if(!String(p[key]||'').trim())return;
+    const article=document.createElement('article');article.className='gmax-principle';
+    const icon=document.createElement('i');icon.className=iconClass;icon.setAttribute('aria-hidden','true');
+    const heading=document.createElement('h3');text(heading,label);
+    const body=document.createElement('p');lines(body,p[key]);
+    article.append(icon,heading,body);grid.appendChild(article);
+  });
+  wrap.append(header,grid);section.appendChild(wrap);return section;
+}
 function renderHomepageLayout(data){
   if(!location.pathname.endsWith('/index.html') && location.pathname!=='/' && location.pathname!=='')return;
   const root=document.getElementById('homepage-builder');if(!root)return;
@@ -109,6 +127,7 @@ function renderHomepageLayout(data){
     {id:'about',type:'about',label:'About G-MAX',enabled:true},
     {id:'commitments',type:'commitments',label:'Core Commitments',enabled:true},
     {id:'services',type:'services',label:'Our Services',enabled:true},
+    ...(h.principles?[{id:'principles',type:'principles',label:'Why Choose G-MAX?',enabled:true}]:[]),
     {id:'everywhere',type:'everywhere',label:'We are everywhere',enabled:true},
     {id:'pricing',type:'pricing',label:'Pricing',enabled:true},
     {id:'faq',type:'faq',label:'FAQ',enabled:true},
@@ -129,6 +148,8 @@ function renderHomepageLayout(data){
     }else if(type==='services'){
       const el=document.createElement('section');el.id='services';el.className='section services-preview';
       el.innerHTML='<div class="container services-showcase"><h2 class="services-showcase-title"></h2><div class="service-grid"></div></div>';root.appendChild(el);
+    }else if(type==='principles'){
+      if(h.principles&&!root.querySelector('#principles'))root.appendChild(renderGmaxPrinciples(h));
     }else if(type==='everywhere'){
       const el=document.createElement('section');el.className='section everywhere-showcase';
       el.innerHTML='<div class="container everywhere-grid"><div class="everywhere-image single"><img alt="G-MAX promotional image"></div><div class="everywhere-copy"><h2></h2><p></p><p></p></div></div>';root.appendChild(el);
