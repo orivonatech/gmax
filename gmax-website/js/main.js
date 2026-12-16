@@ -106,21 +106,57 @@ function initGmaxInteractions(){
 
   initGmaxMotion();
 
-  const updateActiveNav=()=>{
-    const links=[...document.querySelectorAll('.site-nav a[href^="#"]')];
-    const sections=links.map(link=>document.getElementById(link.getAttribute('href').slice(1))).filter(Boolean);
-    let current='home';
-    const marker=window.scrollY+window.innerHeight*.25;
-    sections.forEach(section=>{if(section.offsetTop<=marker)current=section.id});
-    links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+current));
+  initGmaxActiveNavigation();
+}
+
+
+/* Select one link using actual section positions, not menu order or offset parents. */
+function chooseGmaxNav(entries,marker,atBottom){
+  if(!entries.length)return null;
+  const ordered=entries.slice().sort((a,b)=>a.top-b.top);
+  if(atBottom)return ordered[ordered.length-1].link;
+  let current=ordered[0];
+  for(const item of ordered){if(item.top<=marker)current=item;else break}
+  return current.link;
+}
+function initGmaxActiveNavigation(){
+  const nav=document.querySelector('.site-nav');
+  if(!nav)return;
+  const update=()=>{
+    const links=Array.from(nav.querySelectorAll('a'));
+    const entries=[];
+    for(const link of links){
+      if(link.hidden||link.style.display==='none')continue;
+      let target;
+      try{
+        const url=new URL(link.getAttribute('href')||'',location.href);
+        if(url.origin!==location.origin||url.pathname!==location.pathname||!url.hash)continue;
+        target=document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      }catch(e){continue}
+      if(!target||!target.getClientRects().length)continue;
+      entries.push({link,top:target.getBoundingClientRect().top});
+    }
+    if(!entries.length)return;
+    const marker=Math.max(0,document.querySelector('.site-header')?.getBoundingClientRect().bottom||0)+Math.min(96,window.innerHeight*.15);
+    const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+    const current=chooseGmaxNav(entries,marker,maxScroll>0&&window.scrollY>=maxScroll-3);
+    links.forEach(link=>{
+      const active=link===current;
+      link.classList.toggle('active',active);
+      if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+    });
   };
   if(!window.gmaxNavBound){
     window.gmaxNavBound=true;
-    window.addEventListener('scroll',updateActiveNav,{passive:true});
+    let queued=false;
+    const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})};
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule,{passive:true});
+    window.addEventListener('hashchange',schedule);
+    window.addEventListener('load',schedule,{once:true});
   }
-  updateActiveNav();
+  update();
 }
-
 
 /* gmax-motion-v1: animate once on entry, never hide content while waiting. */
 function initGmaxMotion(){

@@ -657,3 +657,51 @@
     border-radius: 12px;
   }
 }
+
+/* Corporate navigation: a dedicated indicator, not a text underline.
+   Hover feedback stays neutral so it never mimics the current section. */
+.site-header .site-nav a {
+  text-transform: none;
+  text-decoration: none;
+  font-weight: 600;
+  color: #222;
+}
+.site-header .site-nav a:not(.active):hover {
+  color: #222;
+  background: #f5f5f4;
+  text-decoration: none;
+}
+.site-header .site-nav a.active {
+  color: #a84b08;
+  text-decoration: none;
+}
+.site-header .site-nav a:focus-visible {
+  outline: 2px solid #b5540b;
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+@media (min-width: 901px) {
+  .site-header .site-nav { gap: clamp(12px,1.8vw,26px); }
+  .site-header .site-nav a { font-size: 14px; padding-inline: 2px; }
+  .site-header .site-nav a:after {
+    display: block;
+    left: 20%;
+    right: 20%;
+    bottom: 5px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--orange,#f58220);
+    transform: scaleX(0);
+    transition: transform .25s ease;
+  }
+  .site-header .site-nav a:not(.active):hover:after { transform: scaleX(0); }
+  .site-header .site-nav a.active:after { transform: scaleX(1); }
+}
+@media (max-width: 900px) {
+  .site-header .site-nav { align-items: stretch; }
+  .site-header .site-nav a { min-height: 44px; font-size: 14px; }
+  .site-header .site-nav a.active { background: #fff7f0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .site-nav a:after { transition: none; }
+}
