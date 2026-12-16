@@ -1,0 +1,6 @@
+/* Restrained interaction feedback for the admin workspace, not loading effects. */
+.admin button,.login-card-g button,.admin .field input,.admin .field select,.admin .field textarea { transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.admin button:focus-visible,.login-card-g button:focus-visible { outline:2px solid #f58220;outline-offset:3px; }
+.admin button:active:not(:disabled),.login-card-g button:active:not(:disabled) { filter:brightness(.94); }
+.admin .field input:focus,.admin .field textarea:focus,.admin .field select:focus { border-color:#f58220;box-shadow:0 0 0 3px rgba(245,130,32,.12); }
+@media(prefers-reduced-motion:reduce) { .admin *,.login-card-g * { animation:none!important;transition:none!important;scroll-behavior:auto!important; } }

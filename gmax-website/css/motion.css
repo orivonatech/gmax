@@ -1,0 +1,33 @@
+/* G-MAX motion system: no animation library, no layout-dependent animation. */
+:root { --gmax-motion-ease: cubic-bezier(.22,.61,.36,1); }
+/* Content must remain visible before JavaScript, on refresh and on deep links. */
+.js-reveal,.js-reveal.is-visible { opacity:1; transform:none; transition-delay:0s; }
+.gmax-scroll-progress { position:fixed; inset:0 0 auto; height:3px; z-index:100; pointer-events:none; background:var(--orange,#f58220); transform:scaleX(0); transform-origin:left center; }
+@keyframes gmax-hero-entry { from {opacity:.55;transform:translateY(14px)} to {opacity:1;transform:translateY(0)} }
+.hero-slide { transition:opacity .65s var(--gmax-motion-ease),transform .65s var(--gmax-motion-ease),visibility .65s; }
+.hero-slide.is-active .hero-content > h1 { animation:gmax-hero-entry .62s var(--gmax-motion-ease) both; }
+.hero-slide.is-active .hero-content > p:first-of-type { animation:gmax-hero-entry .7s .07s var(--gmax-motion-ease) both; }
+.hero-slide.is-active .hero-content > p:nth-of-type(2) { animation:gmax-hero-entry .74s .13s var(--gmax-motion-ease) both; }
+.hero-slide.is-active .hero-read-more { animation:gmax-hero-entry .75s .19s var(--gmax-motion-ease) both; }
+.hero-carousel-dots { flex-wrap:wrap; }
+.gmax-motion-toggle { min-width:38px; min-height:36px; border:1px solid rgba(255,255,255,.75); border-radius:20px; padding:4px 10px; background:rgba(0,0,0,.55); color:white; font-size:12px; line-height:1.1; cursor:pointer; }
+.gmax-motion-toggle:focus-visible { outline:2px solid white; outline-offset:3px; }
+@keyframes gmax-panel-enter { from { opacity:.72;transform:translateY(8px) } to { opacity:1;transform:translateY(0) } }
+.price-panel.active { animation:gmax-panel-enter .36s var(--gmax-motion-ease) both; }
+.faq-page details[open] > p { animation:gmax-panel-enter .32s var(--gmax-motion-ease) both; }
+.contact-form-wrap.is-visible:not([hidden]) { animation:gmax-panel-enter .38s var(--gmax-motion-ease) both; }
+.btn,.service-card,.service-icon,.promo-image img,.everywhere-image img,.footer-nav a,.hero-carousel-dot,.hero-carousel-arrow,.whatsapp-widget strong { transition-timing-function:var(--gmax-motion-ease); }
+@media (hover:hover) and (pointer:fine) {
+ .service-card:hover,.service-card:focus-within { transform:translateY(-6px); border-color:var(--orange,#f58220); }
+ .service-card:hover .service-icon { transform:translateY(-4px) scale(1.08); }
+ .promo-image:hover img,.everywhere-image:hover img { transform:scale(1.045); }
+ .btn:hover { filter:brightness(1.04); }
+ .footer-nav a:hover { color:var(--orange,#f58220); }
+ .whatsapp-widget:hover strong { transform:scale(1.07); }
+}
+@media(max-width:560px) { .gmax-scroll-progress{height:2px} .gmax-motion-toggle{min-height:32px;padding:3px 8px} }
+@media(prefers-reduced-motion:reduce) {
+ .hero-slide,.hero-slide.is-active,.hero-slide.is-active .hero-content > *, .price-panel.active,.faq-page details[open] > p,.contact-form-wrap.is-visible,.scroll-down-widget i { animation:none!important; transition:none!important; }
+ .gmax-scroll-progress { display:none; }
+ .service-card:hover,.service-card:focus-within,.service-card:hover .service-icon,.promo-image:hover img,.everywhere-image:hover img,.whatsapp-widget:hover strong { transform:none!important; }
+}

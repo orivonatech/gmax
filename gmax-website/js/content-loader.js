@@ -153,6 +153,8 @@ function renderHeroCarousel(data){
   root._heroTimer=null;
   root._heroIndex=0;
   root._heroPaused=false;
+  let manuallyPaused=false, inView=true, pointerInside=false;
+  const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 
   track.innerHTML='';
   dots.innerHTML='';
@@ -161,6 +163,7 @@ function renderHeroCarousel(data){
     const item=document.createElement('article');
     item.className='hero-slide'+(index===0?' is-active':'');
     item.setAttribute('aria-hidden',index===0?'false':'true');
+    item.inert=index!==0;
     const content=document.createElement('div');
     content.className='container hero-content';
     const title=document.createElement('h1');text(title,slide.title||'');
@@ -193,6 +196,7 @@ function renderHeroCarousel(data){
       const active=index===root._heroIndex;
       slide.classList.toggle('is-active',active);
       slide.setAttribute('aria-hidden',active?'false':'true');
+      slide.inert=!active;
     });
     dots.querySelectorAll('.hero-carousel-dot').forEach((dot,index)=>{
       const active=index===root._heroIndex;
@@ -202,7 +206,7 @@ function renderHeroCarousel(data){
   };
 
   const startAuto=()=>{
-    if(slides.length<2||root._heroPaused||document.hidden)return;
+    if(slides.length<2||manuallyPaused||motionPreference.matches||!inView||pointerInside||root.contains(document.activeElement)||document.hidden)return;
     clearInterval(root._heroTimer);
     root._heroTimer=setInterval(()=>setSlide(root._heroIndex+1),6000);
   };
@@ -219,12 +223,22 @@ function renderHeroCarousel(data){
     dot.onclick=()=>{setSlide(Number(dot.dataset.index));stopAuto();startAuto()};
   });
 
-  const pause=()=>{root._heroPaused=true;stopAuto()};
-  const resume=()=>{root._heroPaused=false;startAuto()};
-  root.onmouseenter=pause;
-  root.onmouseleave=resume;
-  root.onfocusin=pause;
-  root.onfocusout=resume;
+  root.onmouseenter=()=>{pointerInside=true;stopAuto()};
+  root.onmouseleave=()=>{pointerInside=false;startAuto()};
+  root.onfocusin=stopAuto;
+  root.onfocusout=event=>{if(!root.contains(event.relatedTarget))queueMicrotask(startAuto)};
+  if(slides.length>1){
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='gmax-motion-toggle';
+    const sync=()=>{toggle.textContent=manuallyPaused?'Play':'Pause';toggle.setAttribute('aria-label',manuallyPaused?'Resume automatic slides':'Pause automatic slides');toggle.disabled=motionPreference.matches;toggle.hidden=motionPreference.matches;};
+    toggle.onclick=()=>{manuallyPaused=!manuallyPaused;sync();if(manuallyPaused)stopAuto();else startAuto()};
+    dots.appendChild(toggle);sync();
+    motionPreference.addEventListener?.('change',()=>{sync();if(motionPreference.matches)stopAuto();else startAuto()});
+  }
+  if('IntersectionObserver' in window){
+    if(root._gmaxHeroObserver)root._gmaxHeroObserver.disconnect();
+    root._gmaxHeroObserver=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView)startAuto();else stopAuto()},{threshold:.01});
+    root._gmaxHeroObserver.observe(root);
+  }
 
   root.onkeydown=(event)=>{
     if(event.key==='ArrowLeft'){event.preventDefault();setSlide(root._heroIndex-1);stopAuto();startAuto()}
@@ -232,12 +246,12 @@ function renderHeroCarousel(data){
   };
   root.tabIndex=0;
 
-  let touchStartX=0;
-  root.ontouchstart=(event)=>{touchStartX=event.changedTouches[0]?.clientX||0};
+  let touchStartX=0,touchStartY=0;
+  root.ontouchstart=(event)=>{touchStartX=event.changedTouches[0]?.clientX||0;touchStartY=event.changedTouches[0]?.clientY||0};
   root.ontouchend=(event)=>{
     const endX=event.changedTouches[0]?.clientX||0;
     const delta=endX-touchStartX;
-    if(Math.abs(delta)>45){
+    if(Math.abs(delta)>45&&Math.abs(delta)>Math.abs((event.changedTouches[0]?.clientY||0)-touchStartY)){
       setSlide(root._heroIndex+(delta<0?1:-1));
       stopAuto();startAuto();
     }
@@ -245,7 +259,7 @@ function renderHeroCarousel(data){
 
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden)stopAuto();
-    else if(!root._heroPaused)startAuto();
+    else startAuto();
   },{once:false});
 
   root.dataset.carouselReady='1';
