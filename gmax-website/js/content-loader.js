@@ -288,6 +288,25 @@ function applyGmaxSeo(s){
   canonical.href=seo.canonicalUrl||'https://g-maxwebsite.vercel.app/';
 }
 
+function applyDecodedHeroImage(hero,url){
+  if(!hero||!url)return;
+  const image=new Image();
+  const request={};
+  hero._gmaxImageRequest=request;
+  image.fetchPriority='high';
+  const show=()=>{
+    if(hero._gmaxImageRequest!==request||!hero.isConnected||!image.naturalWidth)return;
+    hero.style.backgroundImage='url('+JSON.stringify(url)+')';
+  };
+  image.src=url;
+  if(typeof image.decode==='function'){
+    image.decode().then(show,()=>{});
+  }else if(image.complete){
+    show();
+  }else{
+    image.addEventListener('load',show,{once:true});
+  }
+}
 function applyGmaxSiteSettings(data){
   const s=data.site||{}, h=data.homepage||{};
   renderHomepageLayout(data);
@@ -335,7 +354,7 @@ function applyGmaxSiteSettings(data){
     const i=el.querySelector('i');if(i&&sd.icon)i.className=sd.icon;
   });
   const hero=document.querySelector('.hero');
-  if(hero&&h.heroImage){const heroImage=assetUrl(h.heroImage,'');if(heroImage)hero.style.backgroundImage='url("'+heroImage.replace(/"/g,'&quot;')+'")'}
+  if(hero&&h.heroImage)applyDecodedHeroImage(hero,assetUrl(h.heroImage,''));
   const hb=h.heroButton||{};
   const btn=document.querySelector('.hero-read-more');
   if(btn){if(hb.label&&hb.url){const target=safeUrl(hb.url,'');if(!target){btn.style.display='none';return}btn.textContent=hb.label;btn.href=target;btn.style.display=''}else{btn.style.display='none'}}
