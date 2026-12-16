@@ -37,3 +37,9 @@
     min-height: 100vh;
     min-height: 100svh;
 }
+
+/* Hide slideshow dots and Pause/Play button */
+.hero-carousel-dots,
+.gmax-motion-toggle {
+    display: none !important;
+}
