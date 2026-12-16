@@ -627,7 +627,7 @@
 .gmax-principle { text-align: center; min-width: 0; }
 .gmax-principle > i { display: block; color: #b5540b; font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
 .gmax-principle h3 { color: #246b28; font-size: 19px; line-height: 1.3; margin: 0 0 6px; }
-.gmax-principle p { color: #333; font-size: 15px; line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
+.gmax-principle p { color: #333; font-size: 15px; font-style: italic; line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
 @media(max-width:680px) {
   #homepage-builder .section.gmax-principles { padding: 22px 0; }
   .gmax-principles-heading { margin-bottom: 18px; }
