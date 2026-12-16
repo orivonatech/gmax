@@ -504,7 +504,7 @@ html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
 }
 </style>
 <link rel="stylesheet" href="css/admin-motion.css?v=1">
-<link rel="stylesheet" href="css/admin-layout.css?v=20261216-1">
+<link rel="stylesheet" href="css/admin-layout.css?v=20261216-pricing-names-1">
 </head>
 <body><div id="loginGate" class="login-gate"><form id="loginGateForm" class="login-card-g"><h1>G-MAX</h1><p>Secure website administration</p><label>Username</label><input id="adminUser" autocomplete="username" required><label>Password</label><input id="adminPass" type="password" autocomplete="current-password" required><button type="submit">Sign in</button><div id="loginErr" class="login-error-g" role="alert"></div></form></div>
 <div class="admin admin-gated" inert><div class="mobile-admin-bar"><button type="button" class="mobile-admin-toggle" id="mobileAdminToggle" aria-expanded="false"><i class="fa-solid fa-bars"></i> Menu</button><span class="mobile-admin-title">G-MAX ADMIN</span></div>
@@ -587,14 +587,11 @@ Understanding, delivering our commitments and being trustworthy</textarea></div>
 <button class="save" data-save>Save Changes</button><span class="status">Saved</span></div></section>
 
 <section id="pricing" class="section"><div class="panel"><h2>Pricing</h2>
-<div class="pricing-group">Promo</div><div class="table-wrap"><table class="pricing-table"><thead><tr><th>Price</th><th>Duration</th><th>Data</th></tr></thead><tbody>
-<tr><td><input value="RWF 8,900"></td><td><input value="30 days"></td><td><input value="30GB"></td></tr><tr><td><input value="RWF 3,900"></td><td><input value="30 days"></td><td><input value="11GB"></td></tr></tbody></table></div>
-<div class="pricing-group">Volume parks / Agahebuzo</div><div class="table-wrap"><table class="pricing-table"><thead><tr><th>Price</th><th>Data</th></tr></thead><tbody>
-<tr><td><input value="RWF 27,500"></td><td><input value="50GB"></td></tr><tr><td><input value="RWF 16,000"></td><td><input value="30GB"></td></tr><tr><td><input value="RWF 5,500"></td><td><input value="10GB"></td></tr><tr><td><input value="RWF 3,600"></td><td><input value="5GB"></td></tr></tbody></table></div>
-<div class="pricing-group">Daily parks</div><div class="table-wrap"><table class="pricing-table"><thead><tr><th>Price</th><th>Duration</th><th>Data</th></tr></thead><tbody>
-<tr><td><input value="RF 300"></td><td><input value="1 day"></td><td><input value="1GB"></td></tr><tr><td><input value="RF 100"></td><td><input value=""></td><td><input value="60MB"></td></tr><tr><td><input value="RF 200"></td><td><input value=""></td><td><input value="150MB"></td></tr><tr><td><input value="RF 300"></td><td><input value=""></td><td><input value="300MB"></td></tr><tr><td><input value="RF 600"></td><td><input value=""></td><td><input value="300MB"></td></tr></tbody></table></div>
-<div class="pricing-group">Monthly Unlimited Pack</div><div class="table-wrap"><table class="pricing-table"><thead><tr><th>Price</th><th>Package</th></tr></thead><tbody>
-<tr><td><input value="RWF 12,500"></td><td><input value="500Mb/day"></td></tr><tr><td><input value="RWF 25,000"></td><td><input value="1Gb/day"></td></tr><tr><td><input value="RWF 68,000"></td><td><input value="3GB limited/day + 256 Kbps"></td></tr><tr><td><input value="RWF 96,000"></td><td><input value="4GB limited/day + 512 Kbps"></td></tr><tr><td><input value="RWF 39,500"></td><td><input value="2GB per day + 256Kbps +3Mbps e-learning"></td></tr><tr><td><input value="RWF 33,000"></td><td><input value="private MUP"></td></tr><tr><td><input value="RWF 18,000"></td><td><input value="G-MAX New Monthly Unlimited Pack Smart 1GB Bundle"></td></tr><tr><td><input value="RWF 120,000"></td><td><input value="8GB MUP Ltd APP Basic"></td></tr></tbody></table></div>
+<div class="note">Add a package name (optional), such as OBB, G-MAX Christmas or Unlimited. Names appear above prices on the public website. Leave unnamed packages blank.</div>
+<div class="pricing-group">Promo</div><div class="table-wrap"><table class="pricing-table" data-pricing-group="promo"><thead><tr><th>Package name</th><th>Price</th><th>Validity</th><th>Bundle</th><th data-actions-head>Actions</th></tr></thead><tbody></tbody></table></div>
+<div class="pricing-group">Volume Parks / Agahebuzo</div><div class="table-wrap"><table class="pricing-table" data-pricing-group="volume"><thead><tr><th>Package name</th><th>Price</th><th>Validity</th><th>Bundle</th><th data-actions-head>Actions</th></tr></thead><tbody></tbody></table></div>
+<div class="pricing-group">Daily Parks</div><div class="table-wrap"><table class="pricing-table" data-pricing-group="daily"><thead><tr><th>Package name</th><th>Price</th><th>Validity</th><th>Bundle</th><th data-actions-head>Actions</th></tr></thead><tbody></tbody></table></div>
+<div class="pricing-group">Monthly Unlimited Pack</div><div class="table-wrap"><table class="pricing-table" data-pricing-group="mup"><thead><tr><th>Package name</th><th>Price</th><th>Validity</th><th>Bundle</th><th data-actions-head>Actions</th></tr></thead><tbody></tbody></table></div>
 <button class="save" data-save>Save Changes</button><span class="status">Saved</span></div></section>
 
 <section id="faq" class="section"><div class="panel"><h2>FAQ</h2>
@@ -723,7 +720,10 @@ function collectData(){
   siteData.homepage.heroHeading=read('Hero heading');siteData.homepage.heroSubtitle=read('Hero subtitle');siteData.homepage.heroDescription=read('Hero description');siteData.homepage.heroSlides=[...document.querySelectorAll('#hero-slide-editor-list .hero-slide-edit')].map(row=>({title:row.querySelector('[data-slide-title]')?.value||'',subtitle:row.querySelector('[data-slide-subtitle]')?.value||'',description:row.querySelector('[data-slide-description]')?.value||'',buttonLabel:row.querySelector('[data-slide-button]')?.value||'',url:row.querySelector('[data-slide-url]')?.value||''}));siteData.homepage.about=read('About G-MAX');siteData.homepage.mission=read('Our Mission');siteData.homepage.vision=read('Our Vision');siteData.homepage.commitments=read('Core Commitments').split(/\n+/).map(x=>x.trim()).filter(Boolean);
   siteData.about.description=read('G-MAX LTD description');
   siteData.services=[...document.querySelectorAll('#service-editor-list .service-edit')].map((row,i)=>({...((siteData.services||[])[i]||{}),name:row.querySelector('[data-service-name]')?.value||'',icon:row.querySelector('[data-service-icon]')?.value||'fa-solid fa-circle',description:row.querySelector('textarea')?.value||'',linkLabel:row.querySelector('[data-service-link-label]')?.value||'Read More',url:row.querySelector('[data-service-url]')?.value||''}));
-  siteData.pricing=['promo','volume','daily','mup'].reduce((out,group,gi)=>{const table=document.querySelectorAll('#pricing .pricing-table')[gi];if(table)out[group]=[...table.querySelectorAll('tbody tr')].map(row=>[...row.querySelectorAll('input')].map(x=>x.value));return out},{});
+  siteData.pricing={...siteData.pricing};
+  document.querySelectorAll('#pricing [data-pricing-group]').forEach(table=>{
+    siteData.pricing[table.dataset.pricingGroup]=Array.from(table.querySelectorAll('tbody tr'),readPricingRow);
+  });
   siteData.faq=[...document.querySelectorAll('#faq-editor-list .faq-edit')].map(row=>({question:row.querySelector('[data-faq-question]')?.value||'',answer:row.querySelector('textarea')?.value||''}));
   siteData.contact={address:read('Office Address'),email:read('Email'),phone:read('Phone')};
   siteData.site=siteData.site||{};
@@ -845,9 +845,30 @@ async function uploadMedia(row){
 }
 document.getElementById('logoUpload')?.addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;const ext=(file.name.match(/\.(svg|png|jpe?g|webp)$/i)||['','.png'])[1].toLowerCase();const path='assets/logo/gmax-logo-'+Date.now()+ext;document.querySelector('[data-setting="logo"]').value=path;const reader=new FileReader();reader.onload=async()=>{try{const r=await fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({path,contentBase64:String(reader.result).split(',')[1]||''})});const d=await r.json();if(!r.ok)throw Error(d.error||'Upload failed');toast2('Logo uploaded. Save Settings to use it.')}catch(err){toast2(err.message)}};reader.readAsDataURL(file)});
 document.getElementById('faviconUpload')?.addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;const ext=(file.name.match(/\.(svg|png|ico)$/i)||['','.ico'])[1].toLowerCase();const path='assets/logo/gmax-favicon-'+Date.now()+ext;document.querySelector('[data-setting="favicon"]').value=path;const reader=new FileReader();reader.onload=async()=>{try{const r=await fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({path,contentBase64:String(reader.result).split(',')[1]||''})});const d=await r.json();if(!r.ok)throw Error(d.error||'Upload failed');toast2('Favicon uploaded. Save Settings to use it.')}catch(err){toast2(err.message)}};reader.readAsDataURL(file)});
+function readPricingRow(row){
+  const price=row.querySelector('[data-price-field="price"]').value;
+  const validity=row.querySelector('[data-price-field="validity"]').value;
+  const bundle=row.querySelector('[data-price-field="bundle"]').value;
+  const name=row.querySelector('[data-price-field="name"]').value.trim();
+  // Keep the original price/validity/bundle positions for older content and drafts.
+  if(name)return [price,validity,bundle,name];
+  return bundle!==''||row.dataset.hadBundle==='true'?[price,validity,bundle]:[price,validity];
+}
 function addPricingRow(body,values){
-  const cols=Math.max(1,body.closest('table').querySelectorAll('thead th').length-1);const vals=values||[];while(vals.length<cols)vals.push('');const tr=document.createElement('tr');vals.slice(0,cols).forEach(v=>{const td=document.createElement('td');const input=document.createElement('input');input.value=v||'';td.appendChild(input);tr.appendChild(td)});
-  const action=document.createElement('td');const b=document.createElement('button');b.type='button';b.className='mini-btn';b.textContent='Remove';b.onclick=()=>tr.remove();action.appendChild(b);tr.appendChild(action);body.appendChild(tr);
+  const vals=Array.isArray(values)?values:[];
+  const tr=document.createElement('tr');tr.dataset.hadBundle=String(vals.length>=3);
+  const fields=[['name',3,'Package name (optional)',80],['price',0,'Price',100],['validity',1,'Validity',100],['bundle',2,'Bundle',500]];
+  fields.forEach(([key,index,label,max])=>{
+    const td=document.createElement('td'),input=document.createElement('input');
+    input.type='text';input.dataset.priceField=key;input.setAttribute('aria-label',label);
+    input.maxLength=max;input.value=String(vals[index]??'');
+    if(key==='name')input.placeholder='e.g. OBB';
+    td.appendChild(input);tr.appendChild(td);
+  });
+  const action=document.createElement('td'),button=document.createElement('button');
+  button.type='button';button.className='mini-btn';button.textContent='Remove';
+  button.onclick=()=>{tr.remove();scheduleAutosave()};
+  action.appendChild(button);tr.appendChild(action);body.appendChild(tr);return tr;
 }
 function migratePrinciplesDraft(data){
   const h=data?.homepage;
@@ -884,7 +905,7 @@ function populate(data){
     const body=table.querySelector('tbody');
     (data.pricing?.[g]||[]).forEach(row=>addPricingRow(body,row));
     let add=table.closest('.table-wrap').nextElementSibling;if(!add||!add.matches('[data-add-pricing]')){add=document.createElement('button');add.type='button';add.className='mini-btn';add.dataset.addPricing=g;add.textContent='+ Add Package';table.closest('.table-wrap').after(add)}
-    add.onclick=()=>addPricingRow(body,[]);
+    add.onclick=()=>{const row=addPricingRow(body,[]);row.querySelector('[data-price-field="name"]').focus();scheduleAutosave()};
   });
 }
 function updateStats(data){

@@ -750,3 +750,15 @@
   }
   #homepage-builder #pricing .pricing-table-wrap { max-width: 100%; }
 }
+
+/* Optional package names appear above existing prices, without adding a fourth column. */
+#pricing .pricing-table .gmax-package-name {
+  display: block;
+  color: #246b28;
+  font-size: .95em;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 3px;
+  overflow-wrap: anywhere;
+}
+#pricing .pricing-table .gmax-package-price { display: block; }

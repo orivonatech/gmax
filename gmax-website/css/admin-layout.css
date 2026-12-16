@@ -102,3 +102,27 @@ body{background:var(--workspace-bg);font:13px/1.5 "Open Sans",Arial,sans-serif;c
   .admin .dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:520px){.admin .row{grid-template-columns:minmax(0,1fr)!important}.admin .dashboard-cards{grid-template-columns:minmax(0,1fr)!important}.home-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.home-tabs button{justify-content:center;padding:7px 5px;font-size:12px}.admin .publish-actions{justify-content:space-between;gap:4px!important}.admin .publish-actions button{padding:6px 8px!important}.admin .publish-meta{font-size:10px!important}.slide-actions{gap:2px}.admin .slide-actions .mini-btn{min-width:27px;padding:4px 5px!important}}
+
+/* Named package editor: all four categories use the same explicit fields. */
+.admin #pricing .pricing-table { min-width: 660px!important; table-layout: fixed; }
+.admin #pricing .pricing-table th:nth-child(1) { width: 27%; }
+.admin #pricing .pricing-table th:nth-child(2) { width: 17%; }
+.admin #pricing .pricing-table th:nth-child(3) { width: 15%; }
+.admin #pricing .pricing-table th:nth-child(4) { width: 29%; }
+.admin #pricing .pricing-table th:nth-child(5) { width: 12%; }
+.admin #pricing .pricing-table input { min-width: 0; font: inherit; }
+.admin #pricing [data-add-pricing] { margin-bottom: 12px; }
+@media(max-width:800px){
+  .admin #pricing .table-wrap { overflow: visible!important; }
+  .admin #pricing .pricing-table,.admin #pricing .pricing-table tbody { display: block; min-width: 0!important; width: 100%; }
+  .admin #pricing .pricing-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .admin #pricing .pricing-table tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 8px; border-bottom: 1px solid #dedfdd; }
+  .admin #pricing .pricing-table td { display: block; border: 0; min-width: 0; }
+  .admin #pricing .pricing-table td:first-child,.admin #pricing .pricing-table td:nth-child(4) { grid-column: 1/-1; }
+  .admin #pricing .pricing-table td:nth-child(1)::before { content: "Package name"; }
+  .admin #pricing .pricing-table td:nth-child(2)::before { content: "Price"; }
+  .admin #pricing .pricing-table td:nth-child(3)::before { content: "Validity"; }
+  .admin #pricing .pricing-table td:nth-child(4)::before { content: "Bundle"; }
+  .admin #pricing .pricing-table td::before { display: block; font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+  .admin #pricing .pricing-table input { font-size: 16px; }
+}
