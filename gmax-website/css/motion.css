@@ -43,3 +43,6 @@
 .gmax-motion-toggle {
     display: none !important;
 }
+
+/* Keep automatic slides free of visible manual navigation. */
+.hero-carousel-arrow{display:none!important}

@@ -1,5 +1,5 @@
 'use strict';
-async function loadGmaxContent(){const preview=new URLSearchParams(location.search).get('preview')==='1';try{const r=await fetch('data/content.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Content unavailable');let data=await r.json();if(preview){try{const draft=JSON.parse(localStorage.getItem('gmax-admin-draft-v1')||'null');if(draft)data=draft}catch(e){}}applyGmaxSiteSettings(data);optimizePublicImages();window['dispatchEvent'](new Event('gmax-content-ready'))}catch(e){console.warn('G-MAX content loader:',e.message)}}
+async function loadGmaxContent(){const preview=new URLSearchParams(location.search).get('preview')==='1';try{const r=await fetch('data/content.json',{cache:preview?'no-cache':'default'});if(!r.ok)throw Error('Content unavailable');let data=await r.json();if(preview){try{const draft=JSON.parse(localStorage.getItem('gmax-admin-draft-v1')||'null');if(draft)data=draft}catch(e){}}applyGmaxSiteSettings(data);optimizePublicImages();window['dispatchEvent'](new Event('gmax-content-ready'))}catch(e){console.warn('G-MAX content loader:',e.message)}}
 function text(el,v){if(el&&v!=null)el.textContent=v}
 function safeUrl(value,fallback='#'){
   const raw=String(value||'').trim();
@@ -88,7 +88,7 @@ function bindMissionVision(){
     });
   });
 }
-function optimizePublicImages(){document.querySelectorAll('#homepage-builder img').forEach((img,i)=>{img.loading=i===0?'eager':'lazy';img.decoding='async'})}
+function optimizePublicImages(){document.querySelectorAll('#homepage-builder img').forEach(img=>{img.loading='lazy';img.decoding='async'})}
 function renderHomepageLayout(data){
   if(!location.pathname.endsWith('/index.html') && location.pathname!=='/' && location.pathname!=='')return;
   const root=document.getElementById('homepage-builder');if(!root)return;
@@ -133,7 +133,7 @@ function renderHomepageLayout(data){
       const title=document.createElement('h2');text(title,sec.title||sec.label||'New Section');wrap.appendChild(title);
       if(sec.subtitle){const sub=document.createElement('p');sub.className='custom-section-subtitle';text(sub,sec.subtitle);wrap.appendChild(sub)}
       if(sec.text){const p=document.createElement('p');p.className='custom-section-text';lines(p,sec.text);wrap.appendChild(p)}
-      if(sec.image){const img=document.createElement('img');img.className='custom-section-image';img.src=assetUrl(sec.image,'');img.alt=sec.title||'G-MAX section image';wrap.appendChild(img)}
+      if(sec.image){const img=document.createElement('img');img.className='custom-section-image';img.loading='lazy';img.decoding='async';img.src=assetUrl(sec.image,'');img.alt=sec.title||'G-MAX section image';wrap.appendChild(img)}
       if(sec.buttonLabel){const a=document.createElement('a');a.className='btn btn-outline custom-section-button';a.textContent=sec.buttonLabel;a.href=safeUrl(sec.buttonUrl||'#');wrap.appendChild(a)}
       el.appendChild(wrap);root.appendChild(el);
     }
@@ -341,9 +341,9 @@ function applyGmaxSiteSettings(data){
   if(btn){if(hb.label&&hb.url){const target=safeUrl(hb.url,'');if(!target){btn.style.display='none';return}btn.textContent=hb.label;btn.href=target;btn.style.display=''}else{btn.style.display='none'}}
   const media=data.images||[];const mediaByRole=role=>{const item=media.find(x=>x&&x.role===role);return item||{}};
   const promo=Array.isArray(h.images)&&h.images.length?h.images:(data.images||[]).filter(x=>/^promo[1-3]$/.test(x?.role||'')).map(x=>x.path).filter(Boolean);
-  document.querySelectorAll('.promo-grid img').forEach((img,i)=>{if(promo[i])img.src=assetUrl(promo[i],img.src);const meta=mediaByRole('promo'+(i+1));img.alt=meta.alt||'G-MAX promotional image'});
+  document.querySelectorAll('.promo-grid img').forEach((img,i)=>{img.loading='lazy';img.decoding='async';if(promo[i])img.src=assetUrl(promo[i],img.src);const meta=mediaByRole('promo'+(i+1));img.alt=meta.alt||'G-MAX promotional image'});
   const ev=h.everywhere||{};
-  const evImg=document.querySelector('.everywhere-image img');if(evImg&&ev.image)evImg.src=assetUrl(ev.image,evImg.src);if(evImg)evImg.alt=mediaByRole('everywhere').alt||'G-MAX connectivity coverage';
+  const evImg=document.querySelector('.everywhere-image img');if(evImg&&ev.image){evImg.loading='lazy';evImg.decoding='async';evImg.src=assetUrl(ev.image,evImg.src)}if(evImg)evImg.alt=mediaByRole('everywhere').alt||'G-MAX connectivity coverage';
   const evCopy=document.querySelector('.everywhere-copy');if(evCopy){const ps=evCopy.querySelectorAll('p');text(evCopy.querySelector('h2'),ev.title||'We are everywhere');if(ps[0])text(ps[0],ev.subtitle||'');if(ps[1])text(ps[1],ev.description||'');}
   document.querySelectorAll('.services-page .service-grid,.services-preview .service-grid').forEach(grid=>{
     grid.innerHTML='';
@@ -372,7 +372,7 @@ function applyGmaxSiteSettings(data){
   text(document.querySelector('#contact .page-hero h1'),contactPage.pageTitle||'Contact Us');
   text(document.querySelector('#contact .contact-details h2'),contactPage.sectionTitle||'G-MAX LTD');
   const about=data.about||{};const st=h.sectionTitles||{};text(document.querySelector('.about-showcase-copy h2'),st.about||'About G-MAX');text(document.querySelector('.showcase-commitments h3'),st.commitments||'Our Core Commitments');text(document.querySelector('.services-showcase-title'),st.services||'Our Services');
-  const aboutImg=document.querySelector('.about-page-image img');if(aboutImg&&about.image)aboutImg.src=assetUrl(about.image,aboutImg.src);if(aboutImg)aboutImg.alt=mediaByRole('about').alt||'G-MAX office';
+  const aboutImg=document.querySelector('.about-page-image img');if(aboutImg&&about.image){aboutImg.loading='lazy';aboutImg.decoding='async';aboutImg.src=assetUrl(about.image,aboutImg.src)}if(aboutImg)aboutImg.alt=mediaByRole('about').alt||'G-MAX office';
   const pageTitles={
     '.page-hero h1':about.pageTitle||'About Us',
   };
