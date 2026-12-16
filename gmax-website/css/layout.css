@@ -549,9 +549,13 @@
   margin: 0;
   padding-bottom: 12px;
 }
+#homepage-builder #faq .faq-page summary:focus {
+  outline: none;
+}
 #homepage-builder #faq .faq-page summary:focus-visible {
-  outline: 2px solid var(--orange,#f58220);
-  outline-offset: 2px;
+  outline: 2px solid #327c35;
+  outline-offset: -2px;
+  border-radius: 5px;
 }
 @media (max-width:560px) {
   #homepage-builder #faq > .page-hero { min-height: 72px; padding: 12px; }
@@ -560,4 +564,54 @@
   #homepage-builder #faq .faq-page { width: calc(100% - 32px); }
   #homepage-builder #faq .faq-page details { padding-inline: 12px; }
   #homepage-builder #faq .faq-page summary { min-height: 44px; font-size: 14px; }
+}
+
+/* FAQ accordion: calm brand-green active state and native keyboard operation. */
+#homepage-builder #faq .faq-page details {
+  border-color: #dedede;
+  background: #fff;
+  transition: background-color .22s ease, border-color .22s ease;
+}
+#homepage-builder #faq .faq-page details:hover { border-color: #9acb91; }
+#homepage-builder #faq .faq-page details[open] {
+  background: #f1f8ef;
+  border-color: #9acb91;
+  box-shadow: none;
+}
+#homepage-builder #faq .faq-page details[open] > summary { color: #246b28; }
+#homepage-builder #faq .faq-page details[open] > p,
+#homepage-builder #faq .faq-page details[open] > ul {
+  border-top: 1px solid #d5e6d1;
+  padding-top: 10px;
+  color: #333;
+}
+#homepage-builder #faq .faq-page summary > .gmax-faq-indicator {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: #327c35;
+  transform: none;
+  font-size: 0;
+}
+#homepage-builder #faq .faq-page summary > .gmax-faq-indicator::before,
+#homepage-builder #faq .faq-page summary > .gmax-faq-indicator::after {
+  content: "";
+  position: absolute;
+  inset: 7px 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+#homepage-builder #faq .faq-page summary > .gmax-faq-indicator::after {
+  transform: rotate(90deg);
+  transition: transform .2s ease, opacity .2s ease;
+}
+#homepage-builder #faq .faq-page details[open] > summary > .gmax-faq-indicator::after {
+  opacity: 0;
+  transform: rotate(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  #homepage-builder #faq .faq-page details,
+  #homepage-builder #faq .faq-page summary > .gmax-faq-indicator::after { transition: none; }
 }
