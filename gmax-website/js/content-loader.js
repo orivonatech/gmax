@@ -408,18 +408,26 @@ function applyGmaxSiteSettings(data){
   document.querySelectorAll('.site-nav a').forEach((a,i)=>{const n=nav[i];if(!n)return;a.textContent=n.label||a.textContent;a.href=safeUrl(n.url,a.href);a.style.display=n.visible===false?'none':''});document.querySelectorAll('.footer-nav a').forEach(a=>{const n=nav.find(x=>x.url===a.getAttribute('href'));if(n){a.textContent=n.label;a.style.display=n.visible===false?'none':''}});
   const social=s.social||[];
   const ci=s.contactIcons||{};const iconMap=[ci.address||'fa-solid fa-location-dot',ci.email||'fa-regular fa-envelope',ci.phone||'fa-solid fa-phone'];document.querySelectorAll('.topbar-contact i,.footer-contact > a > i').forEach((el,i)=>{if(iconMap[i%3])el.className=iconMap[i%3]});
-  document.querySelectorAll('.topbar-social span,.footer-social span').forEach((el,i)=>{
-    const item=social[i];if(!item)return;
-    el.style.display=item.visible===false?'none':'';
-    el.innerHTML='<i class="'+(item.icon||'fa-brands fa-globe')+'"></i>';
-    el.title=item.name||'Social media';
-    el.setAttribute('aria-label',item.name||'Social media');
-    el.removeAttribute('aria-hidden');
-    el.setAttribute('role','link');
-    el.tabIndex=item.url?0:-1;
-    el.onclick=()=>{if(item.url)window.open(safeUrl(item.url,''),'_blank','noopener,noreferrer')};
-    el.onkeydown=event=>{if(item.url&&(event.key==='Enter'||event.key===' ')){event.preventDefault();window.open(safeUrl(item.url,''),'_blank','noopener,noreferrer')}};
-    el.style.cursor=item.url?'pointer':'default';
+  // Apply the same configured social accounts independently in both locations.
+  document.querySelectorAll('.topbar-social,.footer-social').forEach(group=>{
+    group.querySelectorAll(':scope > span').forEach((el,i)=>{
+      const item=social[i];if(!item)return;
+      el.style.display=item.visible===false?'none':'';
+      const icon=document.createElement('i');
+      icon.className=String(item.icon||'fa-brands fa-globe');
+      icon.setAttribute('aria-hidden','true');el.replaceChildren(icon);
+      el.title=item.name||'Social media';
+      el.setAttribute('aria-label',item.name||'Social media');
+      const target=safeUrl(item.url,'');
+      const clickable=/^https?:\/\//i.test(target);
+      el.removeAttribute('aria-hidden');
+      el.setAttribute('role',clickable?'link':'img');
+      el.tabIndex=clickable?0:-1;
+      const open=()=>{if(clickable)window.open(target,'_blank','noopener,noreferrer')};
+      el.onclick=clickable?open:null;
+      el.onkeydown=clickable?event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open()}}:null;
+      el.style.cursor=clickable?'pointer':'default';
+    });
   });
   const wa=s.whatsapp||{};
   document.querySelectorAll('.whatsapp-widget').forEach(el=>{

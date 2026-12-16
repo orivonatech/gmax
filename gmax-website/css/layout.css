@@ -360,3 +360,84 @@
   #contact .contact-form-wrap { padding: 16px; }
   #contact .contact-submit .btn { width: 100%; }
 }
+
+/* Compact public footer: the contact section is the single source of contact details. */
+.site-footer {
+  background: #111;
+  padding: 22px 0 0;
+  min-height: 0;
+}
+.site-footer .footer-content {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+  gap: 24px;
+  align-items: start;
+}
+.site-footer .footer-brand { grid-column: auto; }
+.site-footer .footer-logo img { margin: 0; }
+.site-footer .footer-heading {
+  color: var(--orange,#f58220);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+.site-footer .footer-nav {
+  padding: 0;
+  gap: 4px;
+}
+.site-footer .footer-nav .footer-heading { margin-bottom: 4px; }
+.site-footer .footer-nav a {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  width: fit-content;
+  padding-block: 2px;
+}
+.site-footer .footer-nav a:hover,
+.site-footer .footer-nav a:focus-visible { color: var(--orange,#f58220); }
+.site-footer .footer-follow { padding: 0; }
+.site-footer .footer-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  color: #fff;
+  font-size: 19px;
+}
+.site-footer .footer-social span {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #444;
+  border-radius: 7px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.site-footer .footer-social span[role="link"]:hover,
+.site-footer .footer-social span[role="link"]:focus-visible {
+  color: var(--orange,#f58220);
+  border-color: var(--orange,#f58220);
+}
+.site-footer .copyright {
+  margin: 16px auto 0;
+  padding: 12px 0;
+  border-top: 1px solid #383838;
+  color: #c6c6c6;
+  font-size: 12px;
+  line-height: 1.5;
+}
+@media(max-width:800px) {
+  .site-footer { padding-top: 18px; }
+  .site-footer .footer-content { gap: 16px; }
+}
+@media(max-width:560px) {
+  .site-footer .footer-content { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px 18px; }
+  .site-footer .footer-brand { grid-column: 1/-1; }
+  .site-footer .footer-heading { font-size: 14px; }
+  .site-footer .footer-nav a { font-size: 13px; padding-block: 5px; }
+  .site-footer .footer-social { gap: 6px; font-size: 16px; }
+  .site-footer .footer-social span { width: 40px; height: 40px; }
+  .site-footer .copyright { margin-top: 14px; padding: 10px 0 12px; }
+}
